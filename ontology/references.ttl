@@ -1,0 +1,126 @@
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+
+# Citation-record module. Imports the citation vocabulary.
+# The spine does not import this vocabulary.
+# Infoset and XSD 1.1 datatypes are imported because the named edition is the
+# modeled edition. XML, Namespaces, XPath 1.0, and XPath 2.0 are not imported.
+# The Primer and the schema-component designators Candidate Recommendation
+# stay citations. No classes of those documents are declared here.
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ,
+            <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XSD 1.1 Part 1 citation records"@en ;
+    rdfs:comment """Edition strings for documents incorporated by reference. No classes of those documents are declared here."""@en .
+
+cit:citedEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:modeledEdition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string .
+cit:modeledBy a owl:ObjectProperty .
+
+xsdstr:infosetCitation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML Infoset"@en ;
+    cit:citedEdition "XML Information Set (Second Edition), 4 February 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/infoset#> ;
+    rdfs:comment "The bibliographic entry names the Second Edition of 4 February 2004. That is the modeled edition, so the spine imports it. The entry's permission to follow a later edition is the same sentence attached to Part 2. Information items are not redeclared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#> a owl:NamedIndividual ;
+    cit:modeledEdition "XML Information Set (Second Edition), 4 February 2004" .
+
+xsdstr:xsd11DatatypesCitation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XSD 1.1 Part 2 Datatypes"@en ;
+    cit:citedEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, W3C Recommendation 5 April 2012" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> ;
+    rdfs:comment "The bibliographic title is XML Schema Version 1.1 Part 2: Datatypes, W3C Recommendation 5 April 2012. That is the recommendation the datatypes ontology models, so the spine imports it. Datatype classes are not redeclared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#> a owl:NamedIndividual ;
+    cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, W3C Recommendation 5 April 2012" .
+
+xsdstr:xml11Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML 1.1"@en ;
+    cit:citedEdition "XML 1.1 (Second Edition), 16 August 2006, or any later edition, implementation-defined; section 1.4 also allows XML 1.0" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml11#documents> ;
+    rdfs:comment "Section 1.4 leaves the 1.0 and 1.1 definitions implementation-defined. The modeled ontology is the Second Edition only. No import."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#documents> a owl:NamedIndividual ;
+    cit:modeledEdition "XML 1.1 (Second Edition), 16 August 2006" .
+
+xsdstr:xml10Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML 1.0"@en ;
+    cit:citedEdition "XML 1.0 (Fifth Edition), 26 November 2008, or any later edition, implementation-defined; section 1.4 also allows XML 1.1" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "The modeled ontology is the Fifth Edition of 26 November 2008. Section 1.4 also allows XML 1.1. No import."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> a owl:NamedIndividual ;
+    cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+xsdstr:xmlns11Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.1"@en ;
+    cit:citedEdition "Namespaces in XML 1.1 (Second Edition), 16 August 2006, or any later edition, implementation-defined; section 1.4 also allows Namespaces in XML 1.0" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns11#> ;
+    rdfs:comment "The modeled ontology is the Second Edition of 16 August 2006. Section 1.4 also allows the 1.0 definitions. No import."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#> a owl:NamedIndividual ;
+    cit:modeledEdition "Namespaces in XML 1.1 (Second Edition), 16 August 2006" .
+
+xsdstr:xmlns10Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.0"@en ;
+    cit:citedEdition "Namespaces in XML 1.0 (Third Edition), 8 December 2009, or any later edition, implementation-defined; section 1.4 also allows Namespaces in XML 1.1" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "The modeled ontology is the Third Edition of 8 December 2009. Section 1.4 also allows the 1.1 definitions. No import."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> a owl:NamedIndividual ;
+    cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" .
+
+xsdstr:xpath20Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XPath 2.0"@en ;
+    cit:citedEdition "XML Path Language 2.0 (Second Edition), 14 December 2010" ;
+    rdfs:comment "The assertion language. No ontology models this edition. The leaves are recorded. This module does not import an XPath 1.0 ontology or an XPath 3.1 ontology in its place."@en .
+
+xsdstr:xpath10Citation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XPath 1.0"@en ;
+    cit:citedEdition "XML Path Language (XPath) 1.0, 16 November 1999" ;
+    rdfs:comment "Non-normative reference. Not the assertion language. Not imported."@en .
+
+xsdstr:xdmCitation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XDM"@en ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Data Model (XDM) (Second Edition), 14 December 2010, or any later edition, implementation-defined" ;
+    rdfs:comment "The owner https://hiltonroscoe.com/ns/gufo/xdm# has no repository. This module does not import that IRI and does not declare a class in that namespace."@en .
+
+xsdstr:xpathFunctionsCitation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XPath functions and operators"@en ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Functions and Operators (Second Edition), 14 December 2010, or any later edition, implementation-defined" ;
+    rdfs:comment "The owner https://hiltonroscoe.com/ns/gufo/xpath-functions# has no repository. This module does not import that IRI and does not declare those functions."@en .
+
+xsdstr:primerCitation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 0: Primer"@en ;
+    cit:citedEdition "XML Schema Part 0: Primer Second Edition, 28 October 2004" ;
+    rdfs:comment "Non-normative primer. Citation only. Not a second language and not imported."@en .
+
+xsdstr:componentDesignatorsCitation a markup:ReferencedPublication ;
+    rdfs:label "XML Schema: Component Designators"@en ;
+    cit:citedEdition "XML Schema: Component Designators, W3C Candidate Recommendation 19 January 2010" ;
+    rdfs:comment "Candidate Recommendation in the member list. Citation only. Not axiomatized and not imported."@en .
+
+xsdstr:xsd10StructuresCitation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 1: Structures Second Edition"@en ;
+    cit:citedEdition "XML Schema Part 1: Structures Second Edition, 28 October 2004" ;
+    rdfs:comment "Earlier edition of this specification. Cited and not imported. No ontology is modeledBy this record."@en .
+
+xsdstr:rfc2119Citation a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    cit:citedEdition "RFC 2119, March 1997" ;
+    rdfs:comment "Requirement keywords. No ontology."@en .
+
+xsdstr:xpointerCitation a markup:Recommendation , markup:ReferencedPublication ;
+    rdfs:label "XPointer Framework"@en ;
+    cit:citedEdition "XPointer Framework, 25 March 2003" ;
+    rdfs:comment "Non-normative reference. Not imported."@en .

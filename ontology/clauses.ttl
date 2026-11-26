@@ -1,0 +1,265 @@
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#clauses> a owl:Ontology ;
+    dc:title "gUFO-XSD 1.1 Part 1 clause manifest"@en ;
+    rdfs:comment "Leaves of this claim. Numbers and headings only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Later productions and composition are not leaves yet."@en .
+
+xsdstr:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "1 Introduction"@en .
+
+xsdstr:Clause-1_1 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-1 ;
+    cov:clauseNumber "1.1" ;
+    cov:clauseTitle "Introduction to Version 1.1"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "1.1 Introduction to Version 1.1"@en .
+
+xsdstr:Clause-1_4 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-1 ;
+    cov:clauseNumber "1.4" ;
+    cov:clauseTitle "Dependencies on Other Specifications"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "1.4 Dependencies on Other Specifications"@en .
+
+xsdstr:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Conceptual Framework"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "2 Conceptual Framework"@en .
+
+xsdstr:Clause-2_2 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-2 ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "XSD Abstract Data Model"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2 XSD Abstract Data Model"@en .
+
+xsdstr:Clause-2_3 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-2 ;
+    cov:clauseNumber "2.3" ;
+    cov:clauseTitle "Constraints and Validation Rules"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2.3 Constraints and Validation Rules"@en .
+
+xsdstr:Clause-2_4 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-2 ;
+    cov:clauseNumber "2.4" ;
+    cov:clauseTitle "Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4 Conformance"@en .
+
+xsdstr:Clause-2_5 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-2 ;
+    cov:clauseNumber "2.5" ;
+    cov:clauseTitle "Schema-validity and documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5 Schema-validity and documents"@en .
+
+xsdstr:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Schema Component Details"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "3 Schema Component Details"@en .
+
+xsdstr:Clause-3_2 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-3 ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "Attribute Declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2 Attribute Declarations"@en .
+
+xsdstr:Clause-3_3 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-3 ;
+    cov:clauseNumber "3.3" ;
+    cov:clauseTitle "Element Declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.3 Element Declarations"@en .
+
+xsdstr:Clause-3_4 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-3 ;
+    cov:clauseNumber "3.4" ;
+    cov:clauseTitle "Complex Type Definitions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4 Complex Type Definitions"@en .
+
+xsdstr:Clause-3_5 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-3 ;
+    cov:clauseNumber "3.5" ;
+    cov:clauseTitle "Attribute Uses"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.5 Attribute Uses"@en .
+
+xsdstr:Clause-3_6 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-3 ;
+    cov:clauseNumber "3.6" ;
+    cov:clauseTitle "Attribute Group Definitions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.6 Attribute Group Definitions"@en .
+
+xsdstr:Clause-3_7 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-3 ;
+    cov:clauseNumber "3.7" ;
+    cov:clauseTitle "Model Group Definitions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.7 Model Group Definitions"@en .
+
+xsdstr:Clause-3_8 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-3 ;
+    cov:clauseNumber "3.8" ;
+    cov:clauseTitle "Model Groups"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.8 Model Groups"@en .
+
+xsdstr:Clause-3_9 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-3 ;
+    cov:clauseNumber "3.9" ;
+    cov:clauseTitle "Particles"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.9 Particles"@en .
+
+xsdstr:Clause-3_10 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-3 ;
+    cov:clauseNumber "3.10" ;
+    cov:clauseTitle "Wildcards"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.10 Wildcards"@en .
+
+xsdstr:Clause-3_11 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-3 ;
+    cov:clauseNumber "3.11" ;
+    cov:clauseTitle "Identity-constraint Definitions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.11 Identity-constraint Definitions"@en .
+
+xsdstr:Clause-3_12 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-3 ;
+    cov:clauseNumber "3.12" ;
+    cov:clauseTitle "Type Alternatives"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.12 Type Alternatives"@en .
+
+xsdstr:Clause-3_13 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-3 ;
+    cov:clauseNumber "3.13" ;
+    cov:clauseTitle "Assertions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.13 Assertions"@en .
+
+xsdstr:Clause-3_14 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-3 ;
+    cov:clauseNumber "3.14" ;
+    cov:clauseTitle "Notation Declarations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.14 Notation Declarations"@en .
+
+xsdstr:Clause-3_15 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-3 ;
+    cov:clauseNumber "3.15" ;
+    cov:clauseTitle "Annotations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.15 Annotations"@en .
+
+xsdstr:Clause-3_16 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-3 ;
+    cov:clauseNumber "3.16" ;
+    cov:clauseTitle "Simple Type Definitions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.16 Simple Type Definitions"@en .
+
+xsdstr:Clause-3_17 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-3 ;
+    cov:clauseNumber "3.17" ;
+    cov:clauseTitle "Schemas as a Whole"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3.17 Schemas as a Whole"@en .
+
+xsdstr:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Schemas and Schema-validity Assessment"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "5 Schemas and Schema-validity Assessment"@en .
+
+xsdstr:Clause-5_2 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-5 ;
+    cov:clauseNumber "5.2" ;
+    cov:clauseTitle "Assessing Schema-Validity"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2 Assessing Schema-Validity"@en .
+
+xsdstr:Clause-5_4 a cov:Clause ;
+    cov:parentClause xsdstr:Clause-5 ;
+    cov:clauseNumber "5.4" ;
+    cov:clauseTitle "Responsibilities of Schema-aware Processors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "5.4 Responsibilities of Schema-aware Processors"@en .
+
+xsdstr:Clause-D a cov:Clause ;
+    cov:clauseNumber "D" ;
+    cov:clauseTitle "Required Information Set Items and Properties"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "D Required Information Set Items and Properties"@en .

@@ -1,0 +1,164 @@
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#coverage> a owl:Ontology ;
+    dc:title "gUFO-XSD 1.1 Part 1 clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+xsdstr:Coverage-1_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:Xsd11StructuresRecommendation ;
+    rdfs:label "1.1 coverage"@en .
+
+xsdstr:Coverage-1_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:DatatypeDefinitionChoice ;
+    rdfs:label "1.4 coverage"@en .
+
+xsdstr:Coverage-2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:SchemaComponent ;
+    rdfs:label "2.2 coverage"@en .
+
+xsdstr:Coverage-2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:SchemaConstraint ;
+    rdfs:label "2.3 coverage"@en .
+
+xsdstr:Coverage-2_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:SchemaProcessor ;
+    rdfs:label "2.4 coverage"@en .
+
+xsdstr:Coverage-2_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:ValidationOutcome ;
+    rdfs:label "2.5 coverage"@en .
+
+xsdstr:Coverage-3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:AttributeDeclaration ;
+    rdfs:label "3.2 coverage"@en .
+
+xsdstr:Coverage-3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:ElementDeclaration ;
+    rdfs:label "3.3 coverage"@en .
+
+xsdstr:Coverage-3_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:ComplexTypeDefinition ;
+    rdfs:label "3.4 coverage"@en .
+
+xsdstr:Coverage-3_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:AttributeUse ;
+    rdfs:label "3.5 coverage"@en .
+
+xsdstr:Coverage-3_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:AttributeGroupDefinition ;
+    rdfs:label "3.6 coverage"@en .
+
+xsdstr:Coverage-3_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:ModelGroupDefinition ;
+    rdfs:label "3.7 coverage"@en .
+
+xsdstr:Coverage-3_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:ModelGroup ;
+    rdfs:label "3.8 coverage"@en .
+
+xsdstr:Coverage-3_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:Particle ;
+    rdfs:label "3.9 coverage"@en .
+
+xsdstr:Coverage-3_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:Wildcard ;
+    rdfs:label "3.10 coverage"@en .
+
+xsdstr:Coverage-3_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.11" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:IdentityConstraintDefinition ;
+    rdfs:label "3.11 coverage"@en .
+
+xsdstr:Coverage-3_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.12" ;
+    cov:status "recorded" ;
+    cov:addressedBy xsdstr:TypeAlternative ;
+    cov:nonAxiomatizationRationale "A type alternative is selected by an XPath 2.0 test. No ontology models XML Path Language 2.0 (Second Edition), 14 December 2010. This ontology does not import https://hiltonroscoe.com/ns/gufo/xpath10# or an XPath 3.1 ontology as that test language. The owner https://hiltonroscoe.com/ns/gufo/xdm# has no repository, so the XDM instance the test evaluates is not declared here. The type-alternative component remains." ;
+    rdfs:label "3.12 coverage"@en .
+
+xsdstr:Coverage-3_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.13" ;
+    cov:status "recorded" ;
+    cov:addressedBy xsdstr:Assertion ;
+    cov:nonAxiomatizationRationale "An assertion test is an XPath 2.0 expression. No ontology models XML Path Language 2.0 (Second Edition), 14 December 2010. This ontology does not import https://hiltonroscoe.com/ns/gufo/xpath10# or an XPath 3.1 ontology as the assertion language. The owner https://hiltonroscoe.com/ns/gufo/xdm# has no repository, so the XDM instance the test evaluates is not declared here. The assertion remains a constraint." ;
+    rdfs:label "3.13 coverage"@en .
+
+xsdstr:Coverage-3_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.14" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:NotationDeclaration ;
+    rdfs:label "3.14 coverage"@en .
+
+xsdstr:Coverage-3_15 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.15" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:Annotation ;
+    rdfs:label "3.15 coverage"@en .
+
+xsdstr:Coverage-3_16 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.16" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsddt:SimpleTypeDefinition ;
+    rdfs:label "3.16 coverage"@en .
+
+xsdstr:Coverage-3_17 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.17" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:Schema ;
+    rdfs:label "3.17 coverage"@en .
+
+xsdstr:Coverage-5_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:ValidationRun ;
+    rdfs:label "5.2 coverage"@en .
+
+xsdstr:Coverage-5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xsdstr:ConformingProcessor ;
+    rdfs:label "5.4 coverage"@en .
+
+xsdstr:Coverage-D a cov:ClauseCoverage ;
+    cov:clauseNumber "D" ;
+    cov:status "recorded" ;
+    cov:addressedBy infoset:ElementInformationItem ;
+    cov:nonAxiomatizationRationale "Appendix D tabulates information-item properties this specification requires as a precondition of assessment. Those items are classes of https://hiltonroscoe.com/ns/gufo/infoset#information-items, which this ontology imports. The property tables are not restated, and the item classes are not redeclared." ;
+    rdfs:label "D coverage"@en .

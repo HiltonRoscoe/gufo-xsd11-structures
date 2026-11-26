@@ -1,0 +1,71 @@
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/xsdstr#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-XSD 1.1 Part 1 spine competency questions"@en ;
+    rdfs:comment "The spine imports gUFO, markup, the infoset, and XSD 1.1 datatypes. XML, Namespaces, XPath 1.0, and XPath 2.0 are not imports. No domain class is declared in the spine."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xsdstr#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xsdstr#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-imports-infoset> a cq:Question ;
+    cq:id "imports-infoset" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xsdstr#> owl:imports <https://hiltonroscoe.com/ns/gufo/infoset#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-imports-infoset-items> a cq:Question ;
+    cq:id "imports-infoset-items" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xsdstr#> owl:imports <https://hiltonroscoe.com/ns/gufo/infoset#information-items> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-imports-datatypes> a cq:Question ;
+    cq:id "imports-datatypes" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xsdstr#> owl:imports <https://hiltonroscoe.com/ns/gufo/xsddt#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-imports-datatype-values> a cq:Question ;
+    cq:id "imports-datatype-values" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xsdstr#> owl:imports <https://hiltonroscoe.com/ns/gufo/xsddt#values> }
+        """ .

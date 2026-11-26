@@ -1,0 +1,251 @@
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#structures-cq> a owl:Ontology ;
+    dc:title "gUFO-XSD 1.1 Part 1 structures competency questions"@en ;
+    rdfs:comment "An element declaration is a powertype over element information items. An assertion is a constraint. A validation outcome is a situation. A validation run is an event. The processor is an object."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-element-declaration-categorizes> a cq:Question ;
+    cq:id "element-declaration-categorizes" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
+        PREFIX infoset: <https://hiltonroscoe.com/ns/gufo/infoset#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xsdstr:ElementDeclaration gufo:categorizes infoset:ElementInformationItem }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-declaration-is-type> a cq:Question ;
+    cq:id "declaration-is-type" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xsdstr:ElementDeclaration a gufo:Type }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-sample-declaration-is-type> a cq:Question ;
+    cq:id "sample-declaration-is-type" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+          xsdstr:purchaseOrderDeclaration a xsdstr:ElementDeclaration , gufo:Type .
+          xsdstr:quantityDeclaration a xsdstr:ElementDeclaration , gufo:Type .
+          xsdstr:purchaseOrderType a xsdstr:ComplexTypeDefinition , gufo:Type .
+          xsdstr:codeAttributeDeclaration a xsdstr:AttributeDeclaration , gufo:Type .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-sample-item-matches-declaration> a cq:Question ;
+    cq:id "sample-item-matches-declaration" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
+        PREFIX infoset: <https://hiltonroscoe.com/ns/gufo/infoset#>
+        ASK {
+          xsdstr:purchaseOrderItem a xsdstr:purchaseOrderDeclaration , infoset:ElementInformationItem .
+          xsdstr:purchaseOrderTypedItem a xsdstr:purchaseOrderType , infoset:ElementInformationItem .
+          xsdstr:codeAttributeItem a xsdstr:codeAttributeDeclaration , infoset:AttributeInformationItem .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-assertion-is-constraint> a cq:Question ;
+    cq:id "assertion-is-constraint" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xsdstr:sampleAssertion a markup:Constraint }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-outcome-is-situation> a cq:Question ;
+    cq:id "outcome-is-situation" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xsdstr:sampleInvalid a gufo:Situation }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-run-is-event> a cq:Question ;
+    cq:id "run-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xsdstr:sampleRun a gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-processor-is-object> a cq:Question ;
+    cq:id "processor-is-object" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xsdstr:sampleProcessor a gufo:Object }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-datatype-is-type> a cq:Question ;
+    cq:id "datatype-is-type" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xsddt:Datatype a gufo:Type }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-atomic-value-is-abstract> a cq:Question ;
+    cq:id "atomic-value-is-abstract" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xsdstr:sampleQuantity a xsddt:AtomicValue , gufo:AbstractIndividual }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-simple-type-is-imported> a cq:Question ;
+    cq:id "simple-type-is-imported" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        ASK { xsdstr:quantitySimpleType a xsddt:SimpleTypeDefinition ; xsddt:describesDatatype xsddt:anyAtomicType }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-element-aligns-xml11> a cq:Question ;
+    cq:id "element-aligns-xml11" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
+        PREFIX xml11: <https://hiltonroscoe.com/ns/gufo/xml11#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xsdstr:SchemaDocumentElement markup:alignsWith xml11:Element }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-element-aligns-xml10> a cq:Question ;
+    cq:id "element-aligns-xml10" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xsdstr:SchemaDocumentElement markup:alignsWith xml1:Element }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-recommendation-defines-language> a cq:Question ;
+    cq:id "recommendation-defines-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xsdstr:thisRecommendation markup:defines xsdstr:thisLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-declaration-not-element> a cq:Question ;
+    cq:id "declaration-not-element" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xsdstr:ElementDeclaration ;
+    cq:right infoset:ElementInformationItem .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-outcome-not-both> a cq:Question ;
+    cq:id "outcome-not-both" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xsdstr:ValidOutcome ;
+    cq:right xsdstr:InvalidOutcome .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-run-not-processor> a cq:Question ;
+    cq:id "run-not-processor" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xsdstr:ValidationRun ;
+    cq:right xsdstr:SchemaProcessor .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-editions-differ> a cq:Question ;
+    cq:id "editions-differ" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xsdstr:Xml10BasedDatatypes ;
+    cq:right xsdstr:Xml11BasedDatatypes .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-inconsistent-declaration-as-element> a cq:Question ;
+    cq:id "inconsistent-declaration-as-element" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+        @prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xsdstr#probe-declaration> a owl:Ontology .
+        xsdstr:notAnElement a xsdstr:ElementDeclaration , infoset:ElementInformationItem .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-inconsistent-element-rules> a cq:Question ;
+    cq:id "inconsistent-element-rules" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+        @prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xsdstr#probe-element> a owl:Ontology .
+        xsdstr:SchemaDocumentElement rdfs:subClassOf xml11:Element .
+        xml11:Element rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xsdstr:usesCharacterRules ;
+            owl:hasValue xsdstr:xml11CharacterRules
+        ] .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-inconsistent-assertion-as-run> a cq:Question ;
+    cq:id "inconsistent-assertion-as-run" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xsdstr#probe-assertion> a owl:Ontology .
+        xsdstr:notARun a xsdstr:Assertion , xsdstr:ValidationRun .
+        """ .

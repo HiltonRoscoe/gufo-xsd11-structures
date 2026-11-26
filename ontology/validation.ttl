@@ -1,0 +1,91 @@
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# A validation run is an event. The outcome it brings about is a situation.
+# The processor is an object. The processor is not the run, and an assertion
+# is not the run. The assessed item is an element information item owned by
+# the infoset. This module does not redeclare it and does not declare a document.
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#validation> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xsdstr#components> ;
+    dc:title "gUFO-XSD 1.1 Part 1 validation"@en ;
+    rdfs:comment """Schema processor, validation run, and validation outcome. The processor is an object. The run is an event. The outcome is a situation."""@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+xsdstr:SchemaProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith xsdstr:ValidationRun ;
+    rdfs:label "schema processor"@en ;
+    skos:definition "A schema-aware processor that performs schema-validity assessment. It is an object, not the assessment event."@en ;
+    rdfs:comment "Object, then Kind, under functional complex. A processor is a functional complex of implementation parts. It is not the validation run and not an element."@en ;
+    cov:clauseNumber "2.4" .
+
+xsdstr:ConformingProcessor a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xsdstr:SchemaProcessor ;
+    rdfs:label "conforming schema processor"@en ;
+    skos:definition "A schema processor that meets the responsibilities this Recommendation states for the conformance options it claims."@en ;
+    rdfs:comment "Object, then SubKind. The parent kind is SchemaProcessor."@en ;
+    cov:clauseNumber "5.4" .
+
+xsdstr:ValidationRun a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    owl:disjointWith xsdstr:SchemaProcessor , xsdstr:Assertion ;
+    rdfs:label "validation run"@en ;
+    skos:definition "An event in which a schema processor assesses element information items against a schema and brings about a validation outcome."@en ;
+    rdfs:comment "Event, then EventType. The processor is an object. This event is not that object, and an assertion is not this event."@en ;
+    cov:clauseNumber "5.2" .
+
+xsdstr:performedBy a owl:ObjectProperty ;
+    rdfs:label "performed by"@en ;
+    skos:definition "Relates a validation run to the schema processor that performs it."@en ;
+    rdfs:domain xsdstr:ValidationRun ;
+    rdfs:range xsdstr:SchemaProcessor ;
+    rdfs:comment "Not a relator. The run is the event and the processor is the object."@en ;
+    cov:clauseNumber "5.2" .
+
+xsdstr:assesses a owl:ObjectProperty ;
+    rdfs:label "assesses"@en ;
+    skos:definition "Relates a validation run to an element information item it assesses. The item is the infoset owner's class."@en ;
+    rdfs:domain xsdstr:ValidationRun ;
+    rdfs:range infoset:ElementInformationItem ;
+    rdfs:comment "Not a relator. The information item is not redeclared."@en ;
+    cov:clauseNumber "2.5" .
+
+xsdstr:usesDatatypeDefinitions a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "uses datatype definitions"@en ;
+    skos:definition "Relates a validation run to the one XML-edition datatype definition set it applies. Section 1.4 leaves that choice implementation-defined."@en ;
+    rdfs:domain xsdstr:ValidationRun ;
+    rdfs:range xsdstr:DatatypeDefinitionChoice ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "1.4" .
+
+xsdstr:ValidationOutcome a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "validation outcome"@en ;
+    skos:definition "A situation that a validation run brings about for the items it assessed."@en ;
+    rdfs:comment "Situation, then SituationType. The outcome is not the run and not the processor. No document class is declared for the assessed document; the document information item stays in the infoset."@en ;
+    cov:clauseNumber "2.5" .
+
+xsdstr:ValidOutcome a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf xsdstr:ValidationOutcome ;
+    owl:disjointWith xsdstr:InvalidOutcome ;
+    rdfs:label "valid outcome"@en ;
+    skos:definition "A validation outcome in which the assessed items satisfy the constraints that apply to them."@en ;
+    rdfs:comment "Situation, then SituationType. Disjoint with an invalid outcome."@en ;
+    cov:clauseNumber "2.5" .
+
+xsdstr:InvalidOutcome a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf xsdstr:ValidationOutcome , markup:Violation ;
+    rdfs:label "invalid outcome"@en ;
+    skos:definition "A situation in which an assessed item fails a schema constraint."@en ;
+    rdfs:comment "Situation, then SituationType. A violation. The subject may be an information item, which is an abstract individual, so this class does not use markup:violationSubject."@en ;
+    cov:clauseNumber "2.5" .

@@ -1,0 +1,85 @@
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# This Recommendation is W3C XML Schema Definition Language (XSD) 1.1 Part 1:
+# Structures, W3C Recommendation 5 April 2012.
+# An element declaration is a powertype over element information items.
+# It is not an element and it is not an element information item.
+# An assertion is a markup:Constraint. A validation outcome is a situation.
+# A validation run is an event. The processor is an object.
+# Assertions use XPath 2.0. No ontology models that language.
+# Those leaves are recorded. This spine does not import XPath 1.0 or XPath 3.1.
+#
+# Infoset. The bibliographic entry names XML Information Set (Second Edition),
+# 4 February 2004. gUFO-Infoset models that edition. The named edition is the
+# modeled edition, so this spine imports
+# https://hiltonroscoe.com/ns/gufo/infoset# and
+# https://hiltonroscoe.com/ns/gufo/infoset#information-items .
+# It does not redeclare information items. The standard bibliographic
+# permission to follow a later edition is the same sentence attached to
+# Part 2, which is imported on the same decision. It is not the 1.0-or-1.1
+# alternative of section 1.4.
+#
+# Datatypes. The bibliographic entry names XML Schema Version 1.1 Part 2:
+# Datatypes, W3C Recommendation 5 April 2012. gUFO-XSD Datatypes models that
+# recommendation. This spine imports https://hiltonroscoe.com/ns/gufo/xsddt#
+# and https://hiltonroscoe.com/ns/gufo/xsddt#values . A datatype is a
+# gufo:Type. An atomic value is the abstract individual owned there.
+# This spine does not redeclare those classes. No XDM class is declared.
+# The owner https://hiltonroscoe.com/ns/gufo/xdm# has no repository.
+#
+# XML and Namespaces. Section 1.4 makes the 1.0 and 1.1 definitions
+# implementation-defined, and each bibliographic entry allows a later edition.
+# The modeled edition of one of them is not the edition of every alternative
+# this Recommendation allows. T2. Citation and markup:alignsWith.
+# This spine does not import
+#   https://hiltonroscoe.com/ns/gufo/xml11#documents
+#   https://hiltonroscoe.com/ns/gufo/xml#
+#   https://hiltonroscoe.com/ns/gufo/xmlns11#
+#   https://hiltonroscoe.com/ns/gufo/xmlns#
+# The Primer and the schema-component designators Candidate Recommendation
+# stay citations. XSD 1.0 Structures is an earlier edition, cited and not imported.
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ,
+            <https://hiltonroscoe.com/ns/gufo/infoset#> ,
+            <https://hiltonroscoe.com/ns/gufo/infoset#information-items> ,
+            <https://hiltonroscoe.com/ns/gufo/xsddt#> ,
+            <https://hiltonroscoe.com/ns/gufo/xsddt#values> ;
+    dc:title "gUFO-XSD 1.1 Part 1 Structures spine"@en ;
+    rdfs:comment """
+        Spine of W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures,
+        W3C Recommendation 5 April 2012.
+        Imports gUFO, markup, the infoset, and XSD 1.1 datatypes.
+        No domain class is declared in this file.
+        An element declaration is a powertype over element information items.
+        It is not an element. Information items and datatype classes are not redeclared.
+        A datatype is a gufo:Type. An atomic value is the abstract individual owned by datatypes.
+        XML 1.0, XML 1.1, and both Namespaces editions are citations plus markup:alignsWith.
+        Section 1.4 leaves that pair implementation-defined.
+        XPath 2.0 has no ontology. Assertion leaves are recorded.
+        This spine does not import XPath 1.0 or XPath 3.1.
+        The Primer and the schema-component designators Candidate Recommendation stay citations.
+        Do not paste specification text.
+        xsdstr:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+xsdstr:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
+
+skos:definition a owl:AnnotationProperty .
