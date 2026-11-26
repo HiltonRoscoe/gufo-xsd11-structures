@@ -34,9 +34,15 @@
 # XPath 2.0 has no ontology. Assertion and type-alternative tests are recorded.
 # This module does not import XPath 1.0 or XPath 3.1 and does not declare an
 # XPath class. No XDM class is declared.
+#
+# ValidationRun is declared in the validation module, not here. Assertion is
+# disjoint with that class. This module imports
+# https://hiltonroscoe.com/ns/gufo/xsdstr#validation so the name is declared
+# in this module's import closure. The class is not copied into this module.
 
 <https://hiltonroscoe.com/ns/gufo/xsdstr#components> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/xsdstr#> ,
+            <https://hiltonroscoe.com/ns/gufo/xsdstr#validation> ,
             <https://hiltonroscoe.com/ns/gufo/infoset#> ,
             <https://hiltonroscoe.com/ns/gufo/infoset#information-items> ,
             <https://hiltonroscoe.com/ns/gufo/xsddt#> ,

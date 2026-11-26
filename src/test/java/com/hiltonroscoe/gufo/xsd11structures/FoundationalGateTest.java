@@ -15,6 +15,11 @@ import org.apache.jena.rdf.model.ResIterator;
 import org.apache.jena.vocabulary.OWL;
 import org.apache.jena.vocabulary.RDF;
 import org.junit.jupiter.api.Test;
+import org.semanticweb.owlapi.apibinding.OWLManager;
+import org.semanticweb.owlapi.model.IRI;
+import org.semanticweb.owlapi.model.parameters.Imports;
+import org.semanticweb.owlapi.profiles.OWL2DLProfile;
+import org.semanticweb.owlapi.util.SimpleIRIMapper;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -149,6 +154,9 @@ class FoundationalGateTest {
                 ROOT.resolve("ontology/coverage.ttl"),
                 null, null, null,
                 ROOT.resolve("ontology/provisions.tsv"));
+        // Components and validation import each other. The harness resolves an
+        // import only when that IRI is already loaded or mapped, so both module
+        // IRIs are mapped before the file list is loaded.
         var gate = new Gate(NS, files, List.of(
                 new SupportOntology(Bundled.GUFO_IRI, Bundled.gufoOntology()),
                 new SupportOntology(MARKUP, markup),
@@ -156,10 +164,52 @@ class FoundationalGateTest {
                 new SupportOntology(INFOSET, infoset),
                 new SupportOntology(INFOSET_ITEMS, items),
                 new SupportOntology(XSDDT, datatypes),
-                new SupportOntology(XSDDT_VALUES, values)),
+                new SupportOntology(XSDDT_VALUES, values),
+                new SupportOntology(NS + "components", ROOT.resolve("ontology/components.ttl")),
+                new SupportOntology(NS + "validation", ROOT.resolve("ontology/validation.ttl"))),
                 List.of(Bundled.gufoShapes()), cqs, coverage);
         var result = gate.run();
         assertAcceptedCategorizationReports(result);
+    }
+
+    /**
+     * Assertion is disjoint with ValidationRun inside the components module.
+     * That class stays declared in the validation module. Loading components
+     * follows the import and does not union the two files by hand.
+     */
+    @Test
+    void componentsImportDeclaresValidationRun() throws Exception {
+        String components = Files.readString(ROOT.resolve("ontology/components.ttl"), StandardCharsets.UTF_8);
+        assertTrue(components.contains("<" + NS + "validation>"),
+                "components imports the module that declares ValidationRun");
+        assertTrue(components.contains("owl:disjointWith xsdstr:ValidationRun"),
+                "the disjointness stays in the components module");
+        assertFalse(components.contains("xsdstr:ValidationRun a owl:Class"),
+                "ValidationRun is not copied into the components module");
+
+        var manager = OWLManager.createOWLOntologyManager();
+        var documents = new java.util.LinkedHashMap<String, Path>();
+        documents.put(Bundled.GUFO_IRI, Bundled.gufoOntology());
+        documents.put(MARKUP, sibling("gufo-markup", "ontology", "foundational.ttl"));
+        documents.put(INFOSET, sibling("gufo-infoset", "ontology", "foundational.ttl"));
+        documents.put(INFOSET_ITEMS, sibling("gufo-infoset", "ontology", "information-items.ttl"));
+        documents.put(XSDDT, sibling("gufo-xsd11-datatypes", "ontology", "foundational.ttl"));
+        documents.put(XSDDT_VALUES, sibling("gufo-xsd11-datatypes", "ontology", "values.ttl"));
+        documents.put(NS, ROOT.resolve("ontology/foundational.ttl"));
+        documents.put(NS + "components", ROOT.resolve("ontology/components.ttl"));
+        documents.put(NS + "validation", ROOT.resolve("ontology/validation.ttl"));
+        for (var entry : documents.entrySet()) {
+            assertTrue(Files.isRegularFile(entry.getValue()), entry.getKey());
+            manager.getIRIMappers().add(new SimpleIRIMapper(
+                    IRI.create(entry.getKey()), IRI.create(entry.getValue().toUri())));
+        }
+        var ontology = manager.loadOntologyFromOntologyDocument(
+                ROOT.resolve("ontology/components.ttl").toFile());
+        var report = new OWL2DLProfile().checkOntology(ontology);
+        assertTrue(report.isInProfile(), report.getViolations().toString());
+        assertTrue(ontology.isDeclared(
+                manager.getOWLDataFactory().getOWLClass(IRI.create(NS + "ValidationRun")),
+                Imports.INCLUDED));
     }
 
     /**
