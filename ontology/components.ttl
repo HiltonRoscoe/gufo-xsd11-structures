@@ -233,9 +233,9 @@ xsdstr:Schema a owl:Class , gufo:AbstractIndividualType ;
 
 # ---------------------------------------------------------------------------
 # Powertypes. Higher-order types. Not elements. Not information items.
-# Each specific declaration is an instance of the powertype and a subclass
-# of the information item it classifies. HermiT does not infer one facet
-# from the other, so both are asserted on the examples.
+# A specific declaration is a higher-order type. It categorizes element items.
+# It is not a subclass of the information item, and it is not an abstract
+# individual. The powertype categorizes the information-item class.
 # ---------------------------------------------------------------------------
 
 xsdstr:ElementDeclaration a owl:Class , gufo:Type ;

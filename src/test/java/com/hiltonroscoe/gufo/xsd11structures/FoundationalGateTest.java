@@ -73,6 +73,7 @@ class FoundationalGateTest {
             "imports-datatypes",
             "element-declaration-categorizes",
             "declaration-is-type",
+            "sample-declaration-is-type",
             "sample-item-matches-declaration",
             "assertion-is-constraint",
             "outcome-is-situation",
@@ -106,6 +107,7 @@ class FoundationalGateTest {
         assertSpineImports();
         assertNoForbiddenImport(files);
         assertNoRedeclaration(files);
+        assertSpecificDeclarationsAreNotItems();
         assertFalse(Files.exists(ROOT.resolve("ontology/smoke-test.ttl")));
 
         var editions = editionFiles();
@@ -190,6 +192,16 @@ class FoundationalGateTest {
             assertFalse(text.contains("does not exist yet"),
                     file.getFileName() + " says an owner does not exist yet");
         }
+    }
+
+    private static void assertSpecificDeclarationsAreNotItems() throws Exception {
+        String examples = Files.readString(ROOT.resolve("ontology/examples.ttl"), StandardCharsets.UTF_8);
+        assertFalse(examples.contains("rdfs:subClassOf infoset:ElementInformationItem"),
+                "a specific declaration is not a subclass of the element information item");
+        assertFalse(examples.contains("rdfs:subClassOf infoset:AttributeInformationItem"),
+                "a specific declaration is not a subclass of the attribute information item");
+        assertFalse(examples.contains("gufo:AbstractIndividualType"),
+                "a specific declaration is not an abstract individual");
     }
 
     private static void assertNoRedeclaration(List<Path> files) throws Exception {

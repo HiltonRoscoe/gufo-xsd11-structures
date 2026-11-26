@@ -8,7 +8,7 @@ XML Schema Part 1: Structures Second Edition, 28 October 2004, is an earlier edi
 
 ## Element declarations
 
-An element declaration is a powertype over element information items. It is a `gufo:Type`. It is not an element, not an element information item, and not a subclass of `infoset:ElementInformationItem`. A specific declaration is an instance of the powertype and a subclass of the element information item. Both facets are asserted. An attribute declaration is a powertype over attribute information items. A complex type definition is a powertype over element information items and is disjoint with an element declaration.
+An element declaration is a powertype over element information items. It is a `gufo:Type`. It is not an element, not an element information item, and not a subclass of `infoset:ElementInformationItem`. A specific declaration is an instance of that powertype and a higher-order type. It categorizes element items. It is not a subclass of `infoset:ElementInformationItem` and it is not an abstract individual. An attribute declaration is a powertype over attribute information items. A complex type definition is a powertype over element information items and is disjoint with an element declaration. A specific attribute declaration or complex type definition is likewise not a subclass of the information item and not an abstract individual.
 
 ## Assertions and assessment
 

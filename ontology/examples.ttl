@@ -12,7 +12,7 @@
     owl:imports <https://hiltonroscoe.com/ns/gufo/xsdstr#validation> ,
             <https://hiltonroscoe.com/ns/gufo/xsdstr#alignment> ;
     dc:title "gUFO-XSD 1.1 Part 1 examples"@en ;
-    rdfs:comment """Examples for a powertype declaration, an assertion, and one validation run. Both facets of each specific declaration are asserted."""@en .
+    rdfs:comment """Examples for a powertype declaration, an assertion, and one validation run. A specific declaration is a higher-order type. It categorizes element items by instantiation. It is not a subclass of the information item and not an abstract individual. Declaration properties place an element declaration in the powertype; that membership is not a subclass axiom."""@en .
 
 xsdstr:thisRecommendation a xsdstr:Xsd11StructuresRecommendation ;
     rdfs:label "XSD 1.1 Part 1: Structures, 5 April 2012"@en ;
@@ -35,27 +35,24 @@ xsdstr:xml10BasedDatatypes a xsdstr:Xml10BasedDatatypes ;
 xsdstr:xml11BasedDatatypes a xsdstr:Xml11BasedDatatypes ;
     rdfs:label "XML 1.1-based datatype definitions"@en .
 
-# Specific element declaration. Instance of the powertype, and a subclass of
-# the element information item. Not itself an element information item.
-xsdstr:purchaseOrderDeclaration a owl:Class , xsdstr:ElementDeclaration , gufo:AbstractIndividualType ;
-    rdfs:subClassOf infoset:ElementInformationItem ;
+# Specific declarations. Each is a higher-order type. None is a subclass of the
+# information item it categorizes, and none is an abstract individual.
+# hasTypeDefinition and nillable place an element declaration in the powertype.
+xsdstr:purchaseOrderDeclaration a owl:Class , gufo:Type ;
     xsdstr:hasTypeDefinition xsdstr:purchaseOrderType ;
     xsdstr:nillable false ;
     rdfs:label "purchase-order element declaration"@en .
 
-xsdstr:purchaseOrderType a owl:Class , xsdstr:ComplexTypeDefinition , gufo:AbstractIndividualType ;
-    rdfs:subClassOf infoset:ElementInformationItem ;
+xsdstr:purchaseOrderType a owl:Class , gufo:Type ;
     rdfs:label "purchase-order complex type"@en .
 
 xsdstr:purchaseOrderItem a infoset:ElementInformationItem , xsdstr:purchaseOrderDeclaration ;
     rdfs:label "one purchase-order element information item"@en .
 
-xsdstr:codeAttributeDeclaration a owl:Class , xsdstr:AttributeDeclaration , gufo:AbstractIndividualType ;
-    rdfs:subClassOf infoset:AttributeInformationItem ;
+xsdstr:codeAttributeDeclaration a owl:Class , gufo:Type ;
     rdfs:label "code attribute declaration"@en .
 
-xsdstr:quantityDeclaration a owl:Class , xsdstr:ElementDeclaration , gufo:AbstractIndividualType ;
-    rdfs:subClassOf infoset:ElementInformationItem ;
+xsdstr:quantityDeclaration a owl:Class , gufo:Type ;
     xsdstr:hasTypeDefinition xsdstr:quantitySimpleType ;
     xsdstr:nillable false ;
     rdfs:label "quantity element declaration"@en .

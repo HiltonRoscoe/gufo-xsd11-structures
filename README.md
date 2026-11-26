@@ -43,7 +43,7 @@ ontology/components.ttl         powertypes, components, and the schema-document 
 ontology/validation.ttl         processor, validation run, and outcome
 ontology/alignment.ttl          markup:alignsWith only
 ontology/references.ttl         citation records
-ontology/examples.ttl           both facets of a specific declaration, one run
+ontology/examples.ttl           specific declarations, one validation run
 ontology/clauses.ttl            leaf manifest
 ontology/coverage.ttl           one Coverage- entry per leaf
 cq/                             competency-question catalogs

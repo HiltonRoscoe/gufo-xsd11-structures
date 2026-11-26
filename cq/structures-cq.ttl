@@ -37,16 +37,15 @@
         ASK { xsdstr:ElementDeclaration a gufo:Type }
         """ .
 
-<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-sample-declaration-specializes-item> a cq:Question ;
-    cq:id "sample-declaration-specializes-item" ;
+<https://hiltonroscoe.com/ns/gufo/xsdstr#cq-sample-declaration-is-type> a cq:Question ;
+    cq:id "sample-declaration-is-type" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
         PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
-        PREFIX infoset: <https://hiltonroscoe.com/ns/gufo/infoset#>
-        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-        ASK { xsdstr:purchaseOrderDeclaration rdfs:subClassOf infoset:ElementInformationItem }
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xsdstr:purchaseOrderDeclaration a xsdstr:ElementDeclaration , gufo:Type }
         """ .
 
 <https://hiltonroscoe.com/ns/gufo/xsdstr#cq-sample-item-matches-declaration> a cq:Question ;
