@@ -1,0 +1,30 @@
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix xml11: <https://hiltonroscoe.com/ns/gufo/xml11#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The only module that states markup:alignsWith.
+# Section 1.4 makes XML 1.0 and XML 1.1 implementation-defined alternatives.
+# Alignment is not an import and not a subclass.
+# Targets are named individuals only. This module does not redeclare their classes.
+# This owner axiom is false of a schema-document element: the element obeys
+# XML 1.1 character rules, including NEL. A schema document may be XML 1.0.
+# An element declaration is not aligned with an element. It is a powertype
+# over element information items, which this module does not redeclare.
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xsdstr#components> ,
+            <http://purl.org/nemo/gufo#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XSD 1.1 Part 1 alignment"@en ;
+    rdfs:comment """markup:alignsWith only. No import of XML or Namespaces. Targets are named individuals, not redeclared classes."""@en .
+
+xml11:Element a owl:NamedIndividual .
+xml1:Element a owl:NamedIndividual .
+
+xsdstr:SchemaDocumentElement markup:alignsWith xml11:Element .
+xsdstr:SchemaDocumentElement markup:alignsWith xml1:Element .

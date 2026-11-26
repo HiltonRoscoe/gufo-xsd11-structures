@@ -1,0 +1,323 @@
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# Infoset, T5. Cited edition "XML Information Set (Second Edition), 4 February 2004".
+# Modeled edition is that same string. No owner axiom of an information item is
+# false of the item this module uses. This module imports the infoset and does
+# not declare infoset:ElementInformationItem or any other information item.
+# An element declaration categorizes element information items. It is not one
+# of them. This owner axiom is false of an element declaration: the declaration
+# is a powertype, and an element information item is an abstract description of
+# one element. The declaration is not a subclass of that item.
+#
+# Datatypes, T5. Cited edition "W3C XML Schema Definition Language (XSD) 1.1
+# Part 2: Datatypes, W3C Recommendation 5 April 2012". Modeled edition is that
+# same string. A datatype is xsddt:Datatype, a gufo:Type. An atomic value is
+# xsddt:AtomicValue. A simple type definition is xsddt:SimpleTypeDefinition.
+# This module does not declare those classes.
+#
+# XML and Namespaces, T2. Section 1.4 leaves the 1.0 and 1.1 definitions
+# implementation-defined. This owner axiom is false of a schema-document
+# element: an XML 1.1 element obeys XML 1.1 character rules, including NEL.
+# A schema document may be spelled with XML 1.0 character rules.
+# Not a subclass. Alignment is in ontology/alignment.ttl.
+# XPath 2.0 has no ontology. Assertion and type-alternative tests are recorded.
+# This module does not import XPath 1.0 or XPath 3.1 and does not declare an
+# XPath class. No XDM class is declared.
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#components> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xsdstr#> ,
+            <https://hiltonroscoe.com/ns/gufo/infoset#> ,
+            <https://hiltonroscoe.com/ns/gufo/infoset#information-items> ,
+            <https://hiltonroscoe.com/ns/gufo/xsddt#> ,
+            <https://hiltonroscoe.com/ns/gufo/xsddt#values> ;
+    dc:title "gUFO-XSD 1.1 Part 1 schema components"@en ;
+    rdfs:comment """Schema components. Element declarations are powertypes over element information items. Simple type definitions and datatypes stay in the datatypes ontology."""@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Publication and the dependency choice of section 1.4
+# ---------------------------------------------------------------------------
+
+xsdstr:Xsd11StructuresRecommendation a owl:Class , owl:NamedIndividual , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "XSD 1.1 Part 1 recommendation"@en ;
+    skos:definition "The W3C Recommendation that states XSD 1.1 Part 1: Structures. The edition of 5 April 2012 is the tracked edition. The Primer and the 1.0 edition are cited and not imported."@en ;
+    rdfs:comment "Object, then SubKind. The parent is markup:Recommendation."@en ;
+    cov:clauseNumber "1.1" .
+
+xsdstr:Xsd11StructuresLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XSD 1.1 structures language"@en ;
+    skos:definition "The formal language of schema components, assessment, and the XML transfer syntax for schemas."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "1.1" .
+
+xsdstr:DatatypeDefinitionChoice a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "datatype definition choice"@en ;
+    skos:definition "The implementation-defined choice, for one assessment, between the XML 1.0-based datatype definitions and the XML 1.1-based datatype definitions."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Section 1.4 names both editions, so neither XML ontology is imported."@en ;
+    cov:clauseNumber "1.4" .
+
+xsdstr:Xml10BasedDatatypes a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdstr:DatatypeDefinitionChoice ;
+    owl:disjointWith xsdstr:Xml11BasedDatatypes ;
+    rdfs:label "XML 1.0-based datatypes"@en ;
+    skos:definition "The datatype definitions that follow XML 1.0 and Namespaces in XML 1.0. One assessment uses this set or the 1.1 set, not both."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "1.4" .
+
+xsdstr:Xml11BasedDatatypes a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdstr:DatatypeDefinitionChoice ;
+    rdfs:label "XML 1.1-based datatypes"@en ;
+    skos:definition "The datatype definitions that follow XML 1.1 and Namespaces in XML 1.1."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Disjoint with the 1.0-based set."@en ;
+    cov:clauseNumber "1.4" .
+
+xsdstr:CharacterRuleSet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "character rule set"@en ;
+    skos:definition "The character rules of one XML edition, stated locally because that ontology is not imported."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a class of an XML ontology."@en ;
+    cov:clauseNumber "1.4" .
+
+xsdstr:Xml10CharacterRules a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdstr:CharacterRuleSet ;
+    owl:disjointWith xsdstr:Xml11CharacterRules ;
+    rdfs:label "XML 1.0 character rules"@en ;
+    skos:definition "The character rules of XML 1.0 Fifth Edition. NEL is not a character in that edition."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A local statement of the owner axiom that is false of an XML 1.1 element."@en ;
+    cov:clauseNumber "1.4" .
+
+xsdstr:Xml11CharacterRules a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdstr:CharacterRuleSet ;
+    rdfs:label "XML 1.1 character rules"@en ;
+    skos:definition "The character rules of XML 1.1 Second Edition, including NEL."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a class of https://hiltonroscoe.com/ns/gufo/xml11#."@en ;
+    cov:clauseNumber "1.4" .
+
+# ---------------------------------------------------------------------------
+# Components that are abstract individuals. A powertype is not one of these:
+# gUFO's Individual is disjoint with Type.
+# ---------------------------------------------------------------------------
+
+xsdstr:SchemaComponent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "schema component"@en ;
+    skos:definition "A term of the schema abstract data model whose instances are individuals. Declarations and type definitions that classify information items are types, and a type is not an individual."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not an information item and not an XML element."@en ;
+    cov:clauseNumber "2.2" .
+
+xsdstr:SchemaConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdstr:SchemaComponent , markup:Constraint ;
+    rdfs:label "schema constraint"@en ;
+    skos:definition "A constraint that belongs to the schema abstract data model. It is the rule, not the situation in which the rule fails, and not the run that applies it."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The parent constraint is markup:Constraint."@en ;
+    cov:clauseNumber "2.3" .
+
+xsdstr:AttributeUse a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdstr:SchemaComponent ;
+    rdfs:label "attribute use"@en ;
+    skos:definition "A component that pairs an attribute declaration with a complex type, including whether the attribute is required. It is not a relator: the two ends are not both endurants."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not an attribute information item."@en ;
+    cov:clauseNumber "3.5" .
+
+xsdstr:AttributeGroupDefinition a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdstr:SchemaComponent ;
+    rdfs:label "attribute group definition"@en ;
+    skos:definition "A named bundle of attribute uses and wildcards that a complex type can include."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "3.6" .
+
+xsdstr:ModelGroupDefinition a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdstr:SchemaComponent ;
+    rdfs:label "model group definition"@en ;
+    skos:definition "A named model group that particles can refer to."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "3.7" .
+
+xsdstr:ModelGroup a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdstr:SchemaComponent ;
+    rdfs:label "model group"@en ;
+    skos:definition "A compositor over particles: all of them, one of them, or a sequence of them. The group is not the element information items it constrains."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not an element."@en ;
+    cov:clauseNumber "3.8" .
+
+xsdstr:Particle a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdstr:SchemaComponent ;
+    rdfs:label "particle"@en ;
+    skos:definition "A term in a content model with a minimum and maximum number of occurrences. The particle is not the element it admits."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not an element information item."@en ;
+    cov:clauseNumber "3.9" .
+
+xsdstr:Wildcard a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdstr:SchemaComponent ;
+    rdfs:label "wildcard"@en ;
+    skos:definition "A component that admits elements or attributes from a namespace set without naming each declaration."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not an element."@en ;
+    cov:clauseNumber "3.10" .
+
+xsdstr:IdentityConstraintDefinition a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdstr:SchemaConstraint ;
+    rdfs:label "identity-constraint definition"@en ;
+    skos:definition "A uniqueness, key, or key-reference constraint on a set of nodes selected from an element. The XPath selectors are recorded with the assertion language, which has no ontology."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A constraint, not the validation run."@en ;
+    cov:clauseNumber "3.11" .
+
+xsdstr:TypeAlternative a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdstr:SchemaComponent ;
+    rdfs:label "type alternative"@en ;
+    skos:definition "A conditional alternative type for an element declaration. The test that selects it is an XPath 2.0 expression and is not axiomatized."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The XPath test has no ontology. This class does not import XPath 1.0 or XPath 3.1."@en ;
+    cov:clauseNumber "3.12" .
+
+xsdstr:Assertion a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdstr:SchemaConstraint ;
+    owl:disjointWith xsdstr:ValidationRun ;
+    rdfs:label "assertion"@en ;
+    skos:definition "A constraint, on a type or on an identity constraint, whose test is an XPath 2.0 expression. The constraint is not the event that evaluates it."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Subclass of markup:Constraint. No ontology models XPath 2.0 Second Edition of 14 December 2010. This class is not an import of XPath 1.0 or XPath 3.1, and it is not an XDM class."@en ;
+    cov:clauseNumber "3.13" .
+
+xsdstr:NotationDeclaration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdstr:SchemaComponent ;
+    owl:disjointWith infoset:NotationInformationItem ;
+    rdfs:label "notation declaration"@en ;
+    skos:definition "A schema component that names a notation. It is not the notation information item of a document type declaration."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Disjoint with the infoset notation item. That item is not redeclared."@en ;
+    cov:clauseNumber "3.14" .
+
+xsdstr:Annotation a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdstr:SchemaComponent ;
+    rdfs:label "annotation"@en ;
+    skos:definition "Application information or human-readable documentation carried by a component. It does not by itself constrain instances."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "3.15" .
+
+xsdstr:Schema a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xsdstr:SchemaComponent ;
+    rdfs:label "schema"@en ;
+    skos:definition "The schema component that gathers the declarations and definitions in scope for one assessment. It is not the schema document that spells it."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a document."@en ;
+    cov:clauseNumber "3.17" .
+
+[ a owl:AllDisjointClasses ;
+  owl:members (
+    xsdstr:AttributeUse
+    xsdstr:AttributeGroupDefinition
+    xsdstr:ModelGroupDefinition
+    xsdstr:ModelGroup
+    xsdstr:Particle
+    xsdstr:Wildcard
+    xsdstr:IdentityConstraintDefinition
+    xsdstr:TypeAlternative
+    xsdstr:Assertion
+    xsdstr:NotationDeclaration
+    xsdstr:Annotation
+    xsdstr:Schema
+  )
+] .
+
+# ---------------------------------------------------------------------------
+# Powertypes. Higher-order types. Not elements. Not information items.
+# Each specific declaration is an instance of the powertype and a subclass
+# of the information item it classifies. HermiT does not infer one facet
+# from the other, so both are asserted on the examples.
+# ---------------------------------------------------------------------------
+
+xsdstr:ElementDeclaration a owl:Class , gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    gufo:categorizes infoset:ElementInformationItem ;
+    owl:disjointWith infoset:ElementInformationItem , xsdstr:AttributeDeclaration , xsdstr:ComplexTypeDefinition ;
+    rdfs:label "element declaration"@en ;
+    skos:definition "A powertype whose instances classify element information items. The declaration is not an element and not an element information item."@en ;
+    rdfs:comment "Types, then Type. Not an abstract individual: a type is disjoint from an individual. Not a subclass of infoset:ElementInformationItem. That class is not redeclared. No owner axiom of the information item is false of the items a declaration classifies."@en ;
+    cov:clauseNumber "3.3" .
+
+xsdstr:AttributeDeclaration a owl:Class , gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    gufo:categorizes infoset:AttributeInformationItem ;
+    owl:disjointWith infoset:AttributeInformationItem ;
+    rdfs:label "attribute declaration"@en ;
+    skos:definition "A powertype whose instances classify attribute information items. The declaration is not an attribute information item and not an element."@en ;
+    rdfs:comment "Types, then Type. Not a subclass of infoset:AttributeInformationItem. That class is not redeclared."@en ;
+    cov:clauseNumber "3.2" .
+
+xsdstr:ComplexTypeDefinition a owl:Class , gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    gufo:categorizes infoset:ElementInformationItem ;
+    owl:disjointWith infoset:ElementInformationItem , xsdstr:ElementDeclaration ;
+    rdfs:label "complex type definition"@en ;
+    skos:definition "A powertype whose instances classify element information items by their attributes and content. A complex type definition is not an element declaration and not an element."@en ;
+    rdfs:comment "Types, then Type. Not a subclass of infoset:ElementInformationItem. The simple type definition it is not is xsddt:SimpleTypeDefinition, which this module does not redeclare."@en ;
+    cov:clauseNumber "3.4" .
+
+xsdstr:hasTypeDefinition a owl:ObjectProperty ;
+    rdfs:label "has type definition"@en ;
+    skos:definition "Relates an element declaration to the one complex type definition or simple type definition that governs its elements."@en ;
+    rdfs:domain xsdstr:ElementDeclaration ;
+    rdfs:range [
+        a owl:Class ;
+        owl:unionOf ( xsdstr:ComplexTypeDefinition xsddt:SimpleTypeDefinition )
+    ] ;
+    rdfs:comment "Not a relator. The simple-type end is the datatypes owner's class."@en ;
+    cov:clauseNumber "3.3" .
+
+xsdstr:nillable a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "nillable"@en ;
+    skos:definition "True when an element declaration admits the nil marker on an element information item."@en ;
+    rdfs:domain xsdstr:ElementDeclaration ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "A flag of the declaration. Not a quality and not hasQualityValue: the declaration is a type, not an endurant."@en ;
+    cov:clauseNumber "3.3" .
+
+# ---------------------------------------------------------------------------
+# The element that spells a component. Not the component. Not a subclass of
+# an XML element: section 1.4 leaves the edition implementation-defined.
+# ---------------------------------------------------------------------------
+
+xsdstr:SchemaDocumentElement a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith xsdstr:SchemaComponent ;
+    rdfs:label "schema document element"@en ;
+    skos:definition "An element in the XML transfer syntax that spells a schema component or a declaration. The element is not the component and not the declaration."@en ;
+    rdfs:comment "Object, then Kind, under functional complex. Section 1.4 makes the XML edition implementation-defined, so this element is not a subclass of an XML 1.1 element or an XML 1.0 element. This owner axiom is false of it: the element obeys XML 1.1 character rules, including NEL. A schema document may use XML 1.0 character rules. There is no class named Document."@en ;
+    cov:clauseNumber "2.2" .
+
+xsdstr:usesCharacterRules a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "uses character rules"@en ;
+    skos:definition "Relates a schema-document element to the one character-rule set of the XML edition it is spelled in."@en ;
+    rdfs:domain xsdstr:SchemaDocumentElement ;
+    rdfs:range xsdstr:CharacterRuleSet ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "1.4" .
+
+xsdstr:spells a owl:ObjectProperty ;
+    rdfs:label "spells"@en ;
+    skos:definition "Relates a schema-document element to the component or declaration it spells. The element is not that component."@en ;
+    rdfs:domain xsdstr:SchemaDocumentElement ;
+    rdfs:range [
+        a owl:Class ;
+        owl:unionOf (
+            xsdstr:SchemaComponent
+            xsdstr:ElementDeclaration
+            xsdstr:AttributeDeclaration
+            xsdstr:ComplexTypeDefinition
+            xsddt:SimpleTypeDefinition
+        )
+    ] ;
+    rdfs:comment "Not a relator. The element is an object. A declaration is a type. A simple type definition is the datatypes owner's abstract individual."@en ;
+    cov:clauseNumber "2.2" .

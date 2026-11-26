@@ -1,0 +1,369 @@
+FILE references/REC-xmlschema11-1-20120405.html
+SECTIONS
+w3c-xml-schema-definition-language-xsd-1-1-part-1-structures		  W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures
+w3c-recommendation-5-april-2012	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  W3C Recommendation 5 April 2012
+abstract	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  Abstract
+status-of-this-document	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  Status of this Document
+table-of-contents	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  Table of Contents
+appendices	table-of-contents	  Appendices
+1-introduction	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  1 Introduction
+1-1-introduction-to-version-1-1	1-introduction	        1.1 Introduction to Version 1.1
+1-2-purpose	1-introduction	           1.2 Purpose
+1-3-namespaces-and-language-identifiers	1-introduction	           1.3 Namespaces and Language Identifiers
+1-3-1-xsd-namespaces	1-3-namespaces-and-language-identifiers	  1.3.1 XSD Namespaces
+1-3-1-1-the-schema-namespace-xs	1-3-1-xsd-namespaces	  1.3.1.1 The Schema Namespace ( xs )
+1-3-1-2-the-schema-instance-namespace-xsi	1-3-1-xsd-namespaces	  1.3.1.2 The Schema Instance Namespace ( xsi )
+1-3-1-3-the-schema-versioning-namespace-vc	1-3-1-xsd-namespaces	  1.3.1.3 The Schema Versioning Namespace ( vc )
+1-3-2-namespaces-with-special-status	1-3-namespaces-and-language-identifiers	  1.3.2 Namespaces with Special Status
+1-3-3-conventional-namespace-bindings	1-3-namespaces-and-language-identifiers	  1.3.3 Conventional Namespace Bindings
+1-3-4-schema-language-identifiers	1-3-namespaces-and-language-identifiers	  1.3.4 Schema Language Identifiers
+1-4-dependencies-on-other-specifications	1-introduction	           1.4 Dependencies on Other Specifications
+1-5-documentation-conventions-and-terminology	1-introduction	        1.5 Documentation Conventions and Terminology
+dt-useroption	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  2 Conceptual Framework
+2-1-overview-of-xsd	dt-useroption	        2.1 Overview of XSD
+key-governing	dt-useroption	           2.2 XSD Abstract Data Model
+key-targetNS	key-governing	  2.2.1 Type Definition Components
+td	key-targetNS	  2.2.1.1 Type Definition Hierarchy
+key-error	key-targetNS	  2.2.1.2 Simple Type Definition
+key-constructed	key-targetNS	  2.2.1.3 Complex Type Definition
+2-2-2-declaration-components	key-governing	  2.2.2 Declaration Components
+2-2-2-1-element-declaration	2-2-2-declaration-components	  2.2.2.1 Element Declaration
+2-2-2-2-element-substitution-group	2-2-2-declaration-components	  2.2.2.2 Element Substitution Group
+key-equivalenceClass	2-2-2-declaration-components	  2.2.2.3 Attribute Declaration
+2-2-2-4-notation-declaration	2-2-2-declaration-components	  2.2.2.4 Notation Declaration
+2-2-3-model-group-components	key-governing	  2.2.3 Model Group Components
+2-2-3-1-model-group	2-2-3-model-group-components	  2.2.3.1 Model Group
+key-accept-g	2-2-3-model-group-components	  2.2.3.2 Particle
+key-accept	2-2-3-model-group-components	  2.2.3.3 Attribute Use
+2-2-3-4-wildcard	2-2-3-model-group-components	  2.2.3.4 Wildcard
+2-2-4-constraint-components	key-governing	  2.2.4 Constraint Components
+2-2-4-1-identity-constraint-definition	2-2-4-constraint-components	  2.2.4.1 Identity-constraint Definition
+2-2-4-2-type-alternative	2-2-4-constraint-components	  2.2.4.2 Type Alternative
+2-2-4-3-assertion	2-2-4-constraint-components	  2.2.4.3 Assertion
+2-2-4-4-overlapping-functionality-of-constraint-components	2-2-4-constraint-components	  2.2.4.4 Overlapping Functionality of Constraint Components
+2-2-5-group-definition-components	key-governing	  2.2.5 Group Definition Components
+2-2-5-1-model-group-definition	2-2-5-group-definition-components	  2.2.5.1 Model Group Definition
+2-2-5-2-attribute-group-definition	2-2-5-group-definition-components	  2.2.5.2 Attribute Group Definition
+2-2-6-annotation-components	key-governing	  2.2.6 Annotation Components
+2-3-constraints-and-validation-rules	dt-useroption	           2.3 Constraints and Validation Rules
+gloss-sic	dt-useroption	           2.4 Conformance
+key-othertools	dt-useroption	           2.5 Schema-validity and documents
+uniformlyvalid-rootvalid	dt-useroption	           2.6 Names and Symbol Spaces
+key-symbolSpace	dt-useroption	           2.7 Schema-Related Markup in Documents Being Validated
+2-7-1-xsi-type	key-symbolSpace	  2.7.1 xsi:type
+2-7-2-xsi-nil	key-symbolSpace	  2.7.2 xsi:nil
+2-7-3-xsi-schemalocation-xsi-nonamespaceschemalocation	key-symbolSpace	  2.7.3 xsi:schemaLocation, xsi:noNamespaceSchemaLocation
+2-8-representation-of-schemas-on-the-world-wide-web	dt-useroption	        2.8 Representation of Schemas on the World Wide Web
+3-schema-component-details	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  3 Schema Component Details
+3-1-introduction	3-schema-component-details	        3.1 Introduction
+3-1-1-components-and-properties	3-1-introduction	  3.1.1 Components and Properties
+key-nonnull	3-1-introduction	  3.1.2 XML Representations of Components
+key-schemaDoc	3-1-introduction	  3.1.3 The Mapping between XML Representations and       Components
+key-vv	3-1-introduction	  3.1.4 White Space Normalization during Validation
+key-nv	3-schema-component-details	           3.2 Attribute Declarations
+3-2-1-the-attribute-declaration-schema-component	key-nv	  3.2.1 The Attribute Declaration Schema Component
+vc_a-lexical_form	key-nv	  3.2.2 XML Representation of Attribute Declaration Schema Components
+element-attribute	vc_a-lexical_form	  3.2.2.1 Mapping Rules for Global Attribute Declarations
+xr.att3	vc_a-lexical_form	  3.2.2.2 Mapping Rules for Local Attribute Declarations
+xr.att.local	vc_a-lexical_form	  3.2.2.3 Mapping Rules for References to Top-level Attribute Declarations
+xr.att8	key-nv	  3.2.3 Constraints on XML Representations of Attribute Declarations
+att-with-ns-must-be-old	key-nv	  3.2.4 Attribute Declaration Validation Rules
+3-2-4-1-attribute-locally-valid	att-with-ns-must-be-old	  3.2.4.1 Attribute Locally Valid
+c-sva	att-with-ns-must-be-old	  3.2.4.2 Governing Attribute Declaration and Governing Type Definition
+key-governing-type-att	att-with-ns-must-be-old	  3.2.4.3 Schema-Validity Assessment (Attribute)
+key-svaa	key-nv	  3.2.5 Attribute Declaration Information Set Contributions
+3-2-5-1-assessment-outcome-attribute	key-svaa	  3.2.5.1 Assessment Outcome (Attribute)
+a-schema_specified	key-svaa	  3.2.5.2 Validation Failure (Attribute)
+a-schema_error_code	key-svaa	  3.2.5.3 Attribute Declaration
+a-schema_default	key-svaa	  3.2.5.4 Attribute Validated by Type
+a-member_type_definitions	key-nv	  3.2.6 Constraints on Attribute Declaration Schema Components
+3-2-6-1-attribute-declaration-properties-correct	a-member_type_definitions	  3.2.6.1 Attribute Declaration Properties Correct
+a-props-correct	a-member_type_definitions	  3.2.6.2 Simple Default Valid
+cos-valid-simple-default	a-member_type_definitions	  3.2.6.3  xmlns  Not Allowed
+no-xmlns	a-member_type_definitions	  3.2.6.4  xsi:  Not Allowed
+no-xsi	key-nv	  3.2.7 Built-in Attribute Declarations
+3-2-7-1-xsi-type	no-xsi	  3.2.7.1  xsi:type 
+xsi.type	no-xsi	  3.2.7.2  xsi:nil 
+xsi.nil	no-xsi	  3.2.7.3  xsi:schemaLocation 
+xsi.schemaLocation	no-xsi	  3.2.7.4  xsi:noNamespaceSchemaLocation 
+xsi.noNamespaceSchemaLocation	3-schema-component-details	           3.3 Element Declarations
+3-3-1-the-element-declaration-schema-component	xsi.noNamespaceSchemaLocation	  3.3.1 The Element Declaration Schema Component
+key-nilled	xsi.noNamespaceSchemaLocation	  3.3.2 XML Representation of Element Declaration Schema Components
+element-element	key-nilled	  3.3.2.1 Common Mapping Rules for Element Declarations
+l-std	key-nilled	  3.3.2.2 Mapping Rules for Top-Level Element Declarations
+xr.elt4	key-nilled	  3.3.2.3 Mapping Rules for Local Element Declarations
+xr.elt8	key-nilled	  3.3.2.4 References to Top-Level Element Declarations
+xr.elt10	key-nilled	  3.3.2.5 Examples of Element Declarations
+anchor6013	xsi.noNamespaceSchemaLocation	  3.3.3 Constraints on XML Representations of Element Declarations
+ed-with-ns-must-be-old	xsi.noNamespaceSchemaLocation	  3.3.4 Element Declaration Validation Rules
+3-3-4-1-selected-and-instance-specified-type-definitions	ed-with-ns-must-be-old	  3.3.4.1 Selected and Instance-specified Type Definitions
+xsi-type-att	ed-with-ns-must-be-old	  3.3.4.2 Type Override and Valid Substitutability
+key-val-sub-type-restricts	ed-with-ns-must-be-old	  3.3.4.3 Element Locally Valid (Element)
+anchor11764b	ed-with-ns-must-be-old	  3.3.4.4 Element Locally Valid (Type)
+c-sv1	ed-with-ns-must-be-old	  3.3.4.5 Validation Root Valid (ID/IDREF)
+abcd	ed-with-ns-must-be-old	  3.3.4.6 Schema-Validity Assessment (Element)
+key-lva	xsi.noNamespaceSchemaLocation	  3.3.5 Element Declaration Information Set Contributions
+3-3-5-1-assessment-outcome-element	key-lva	  3.3.5.1 Assessment Outcome (Element)
+e-validation_attempted	key-lva	  3.3.5.2 Validation Failure (Element)
+e-assertions	key-lva	  3.3.5.3 Element Declaration
+e-local_elem_validity	key-lva	  3.3.5.4 Element Validated by Type
+e-schema_default	key-lva	  3.3.5.5 Element Default Value
+e-schema_specified	key-lva	  3.3.5.6 Inherited Attributes
+e-inherited_attributes	xsi.noNamespaceSchemaLocation	  3.3.6 Constraints on Element Declaration Schema Components
+3-3-6-1-element-declaration-properties-correct	e-inherited_attributes	  3.3.6.1 Element Declaration Properties Correct
+c-vs-sg	e-inherited_attributes	  3.3.6.2 Element Default Valid (Immediate)
+cos-valid-default	e-inherited_attributes	  3.3.6.3 Substitution Group OK (Transitive)
+cos-equiv-derived-ok-rec	e-inherited_attributes	  3.3.6.4 Substitution Group
+key-eq	3-schema-component-details	           3.4 Complex Type Definitions
+3-4-1-the-complex-type-definition-schema-component	key-eq	  3.4.1 The Complex Type Definition Schema Component
+anchor6382	key-eq	  3.4.2 XML Representation of Complex Type Definition Schema Components
+element-complexType	anchor6382	  3.4.2.1 Common Mapping Rules for Complex Type Definitions
+anchor11290b	anchor6382	  3.4.2.2 Mapping Rules for Complex Types with Simple Content
+c-ctsc-bad	anchor6382	  3.4.2.3 Mapping Rules for Complex Types with Complex Content
+element-openContent	c-ctsc-bad	  3.4.2.3.1 Mapping Rules for Complex Types with Explicit Complex Content
+3-4-2-3-2-mapping-rules-for-complex-types-with-implicit-complex-content	c-ctsc-bad	  3.4.2.3.2 Mapping Rules for Complex Types with Implicit Complex Content
+3-4-2-3-3-mapping-rules-for-content-type-property-of-complex-content	c-ctsc-bad	  3.4.2.3.3 Mapping Rules for Content Type Property of Complex Content
+xr.ctd.n4-bis	anchor6382	  3.4.2.4 Mapping Rule for Attribute Uses Property
+xr.ctd.n3bis	anchor6382	  3.4.2.5 Mapping Rule for Attribute Wildcard Property
+key-baw	anchor6382	  3.4.2.6 Examples of Complex Type Definitions
+3-4-3-constraints-on-xml-representations-of-complex-type-definitions	key-eq	  3.4.3 Constraints on XML Representations of Complex Type Definitions
+ccmixed-eq-ctmixed	key-eq	  3.4.4 Complex Type Definition Validation Rules
+3-4-4-1-locally-declared-type	ccmixed-eq-ctmixed	  3.4.4.1 Locally Declared Type
+dummy1	ccmixed-eq-ctmixed	  3.4.4.2 Element Locally Valid (Complex Type)
+key-dflt-att	ccmixed-eq-ctmixed	  3.4.4.3 Element Sequence Locally Valid (Complex Content)
+loc-locallyValid-seq	ccmixed-eq-ctmixed	  3.4.4.4 Attribution       
+key-dd	key-eq	  3.4.5 Complex Type Definition Information Set Contributions
+3-4-5-1-attribute-default-value	key-dd	  3.4.5.1 Attribute Default Value
+term-ns-fixup	key-dd	  3.4.5.2 Match Information
+e-match_info	key-eq	  3.4.6 Constraints on Complex Type Definition Schema Components
+3-4-6-1-complex-type-definition-properties-correct	e-match_info	  3.4.6.1 Complex Type Definition Properties Correct
+ct-props-correct	e-match_info	  3.4.6.2 Derivation Valid (Extension)
+cd-ct-extension	e-match_info	  3.4.6.3 Derivation Valid (Restriction, Complex)
+cd-ct-restriction	e-match_info	  3.4.6.4 Content Type Restricts (Complex Content)
+c-tt-equiv	e-match_info	  3.4.6.5 Type Derivation OK (Complex)
+no-identity	key-eq	  3.4.7 Built-in Complex Type Definition
+anyType-inner-particle	3-schema-component-details	           3.5 Attribute Uses
+3-5-1-the-attribute-use-schema-component	anyType-inner-particle	  3.5.1 The Attribute Use Schema Component
+vc_au-lexical_form	anyType-inner-particle	  3.5.2 XML Representation of Attribute Use Schema Components
+3-5-3-constraints-on-xml-representations-of-attribute-uses	anyType-inner-particle	  3.5.3 Constraints on XML Representations of Attribute Uses
+3-5-4-attribute-use-validation-rules	anyType-inner-particle	  3.5.4 Attribute Use Validation Rules
+cvc-au	anyType-inner-particle	  3.5.5 Attribute Use Information Set Contributions
+3-5-6-constraints-on-attribute-use-schema-components	anyType-inner-particle	  3.5.6 Constraints on Attribute Use Schema Components
+au-props-correct	3-schema-component-details	           3.6 Attribute Group Definitions
+3-6-1-the-attribute-group-definition-schema-component	au-props-correct	  3.6.1 The Attribute Group Definition Schema Component
+agd-attribute_wildcard	au-props-correct	  3.6.2 XML Representation of Attribute Group Definition Schema Components
+3-6-2-1-xml-mapping-rule-for-named-attribute-groups	agd-attribute_wildcard	  3.6.2.1 XML Mapping Rule for Named Attribute Groups
+ag_p1	agd-attribute_wildcard	  3.6.2.2 Common Rules for Attribute Wildcards
+c-awi2	au-props-correct	  3.6.3 Constraints on XML Representations of Attribute Group Definitions
+src-attribute_group	au-props-correct	  3.6.4 Attribute Group Definition Validation Rules
+3-6-5-attribute-group-definition-information-set-contributions	au-props-correct	  3.6.5 Attribute Group Definition Information Set Contributions
+3-6-6-constraints-on-attribute-group-definition-schema-components	au-props-correct	  3.6.6 Constraints on Attribute Group Definition Schema Components
+ag-props-correct	3-schema-component-details	           3.7 Model Group Definitions
+3-7-1-the-model-group-definition-schema-component	ag-props-correct	  3.7.1 The Model Group Definition Schema Component
+mgd-model_group	ag-props-correct	  3.7.2 XML Representation of Model Group Definition Schema Components
+xr.mgd3	ag-props-correct	  3.7.3 Constraints on XML Representations of Model Group Definitions
+3-7-4-model-group-definition-validation-rules	ag-props-correct	  3.7.4 Model Group Definition Validation Rules
+3-7-5-model-group-definition-information-set-contributions	ag-props-correct	  3.7.5 Model Group Definition Information Set Contributions
+3-7-6-constraints-on-model-group-definition-schema-components	ag-props-correct	  3.7.6 Constraints on Model Group Definition Schema Components
+mgd-props-correct	3-schema-component-details	           3.8 Model Groups
+key-contain-xgx	mgd-props-correct	  3.8.1 The Model Group Schema Component
+mg-particles	mgd-props-correct	  3.8.2 XML Representation of Model Group Schema Components
+xr.mg3	mgd-props-correct	  3.8.3 Constraints on XML Representations of Model Groups
+3-8-4-model-group-validation-rules	mgd-props-correct	  3.8.4 Model Group Validation Rules
+3-8-4-1-language-recognition-by-groups	3-8-4-model-group-validation-rules	  3.8.4.1 Language Recognition by Groups
+key-complete-path	3-8-4-1-language-recognition-by-groups	  3.8.4.1.1 Sequences
+key-partition	3-8-4-1-language-recognition-by-groups	  3.8.4.1.2 Choices
+3-8-4-1-3-all-groups	3-8-4-1-language-recognition-by-groups	  3.8.4.1.3 All-groups
+key-grouping	3-8-4-1-language-recognition-by-groups	  3.8.4.1.4 Multiple Paths in Groups
+3-8-4-2-principles-of-validation-against-groups	3-8-4-model-group-validation-rules	  3.8.4.2 Principles of Validation against Groups
+key-lvip	3-8-4-model-group-validation-rules	  3.8.4.3 Element Sequence Valid
+cvc-model-group	mgd-props-correct	  3.8.5 Model Group Information Set Contributions
+3-8-6-constraints-on-model-group-schema-components	mgd-props-correct	  3.8.6 Constraints on Model Group Schema Components
+3-8-6-1-model-group-correct	3-8-6-constraints-on-model-group-schema-components	  3.8.6.1 Model Group Correct
+no-circular-groups	3-8-6-constraints-on-model-group-schema-components	  3.8.6.2 All Group Limited
+cos-all-limited	3-8-6-constraints-on-model-group-schema-components	  3.8.6.3 Element Declarations Consistent
+key-equiv-ta	3-8-6-constraints-on-model-group-schema-components	  3.8.6.4 Unique Particle Attribution
+cos-nonambig	3-8-6-constraints-on-model-group-schema-components	  3.8.6.5 Effective Total Range (  all   and   sequence  )
+cos-seq-range	3-8-6-constraints-on-model-group-schema-components	  3.8.6.6 Effective Total Range (  choice  )
+cos-choice-range	3-schema-component-details	           3.9 Particles
+3-9-1-the-particle-schema-component	cos-choice-range	  3.9.1 The Particle Schema Component
+key-contain-xpx	cos-choice-range	  3.9.2 XML Representation of Particle Schema Components
+anchor11228	cos-choice-range	  3.9.3 Constraints on XML Representations of Particles
+3-9-4-particle-validation-rules	cos-choice-range	  3.9.4 Particle Validation Rules
+3-9-4-1-principles-of-validation-against-particles	3-9-4-particle-validation-rules	  3.9.4.1 Principles of Validation against Particles
+3-9-4-1-1-language-recognition-for-repetitions	3-9-4-1-principles-of-validation-against-particles	  3.9.4.1.1 Language Recognition for Repetitions
+3-9-4-1-2-validation-of-basic-terms	3-9-4-1-principles-of-validation-against-particles	  3.9.4.1.2 Validation of Basic Terms
+key-ns-match	3-9-4-particle-validation-rules	  3.9.4.2 Element Sequence Locally Valid (Particle)
+cvc-particle	3-9-4-particle-validation-rules	  3.9.4.3 Element Sequence Accepted (Particle)
+key-eqd	cos-choice-range	  3.9.5 Particle Information Set Contributions
+3-9-6-constraints-on-particle-schema-components	cos-choice-range	  3.9.6 Constraints on Particle Schema Components
+3-9-6-1-particle-correct	3-9-6-constraints-on-particle-schema-components	  3.9.6.1 Particle Correct
+p-props-correct	3-9-6-constraints-on-particle-schema-components	  3.9.6.2 Particle Valid (Extension)
+cd-model-extension	3-9-6-constraints-on-particle-schema-components	  3.9.6.3 Particle Emptiable
+cd-emptiable	3-schema-component-details	           3.10 Wildcards
+anchor6013a	cd-emptiable	  3.10.1 The Wildcard Schema Component
+nc-disallowed_names	cd-emptiable	  3.10.2 XML Representation of Wildcard Schema Components
+any_p1	nc-disallowed_names	  3.10.2.1 Mapping from                <any> to a Particle
+3-10-2-2-mapping-from-any-and-anyattribute-to-a-wildcard-component	nc-disallowed_names	  3.10.2.2 Mapping from                <any>        and                <anyAttribute>        to a Wildcard Component
+3-10-3-constraints-on-xml-representations-of-wildcards	cd-emptiable	  3.10.3 Constraints on XML Representations of Wildcards
+src-wildcard	cd-emptiable	  3.10.4 Wildcard Validation Rules
+3-10-4-1-item-valid-wildcard	src-wildcard	  3.10.4.1 Item Valid (Wildcard)
+key-skipped	src-wildcard	  3.10.4.2 Wildcard allows Expanded Name
+cvc-wildcard-name	src-wildcard	  3.10.4.3 Wildcard allows Namespace Name
+cvc-wildcard-namespace	cd-emptiable	  3.10.5 Wildcard Information Set Contributions
+3-10-6-constraints-on-wildcard-schema-components	cd-emptiable	  3.10.6 Constraints on Wildcard Schema Components
+3-10-6-1-wildcard-properties-correct	3-10-6-constraints-on-wildcard-schema-components	  3.10.6.1 Wildcard Properties Correct
+w-props-correct	3-10-6-constraints-on-wildcard-schema-components	  3.10.6.2 Wildcard Subset
+anchor6161	3-10-6-constraints-on-wildcard-schema-components	  3.10.6.3 Attribute Wildcard Union
+key-wc_union	3-10-6-constraints-on-wildcard-schema-components	  3.10.6.4 Attribute Wildcard Intersection
+key-wc_intersect	3-schema-component-details	           3.11 Identity-constraint Definitions
+3-11-1-the-identity-constraint-definition-schema-component	key-wc_intersect	  3.11.1 The Identity-constraint Definition Schema Component
+icd-referenced_key	key-wc_intersect	  3.11.2 XML Representation of Identity-constraint Definition Schema Components
+xr.idc7.bis	key-wc_intersect	  3.11.3 Constraints on XML Representations of Identity-constraint Definitions
+src-identity-constraint	key-wc_intersect	  3.11.4 Identity-constraint Definition Validation Rules
+cl-krv	key-wc_intersect	  3.11.5 Identity-constraint Definition Information Set Contributions
+c-kc	key-wc_intersect	  3.11.6 Constraints on Identity-constraint Definition Schema Components
+3-11-6-1-identity-constraint-definition-properties-correct	c-kc	  3.11.6.1 Identity-constraint Definition Properties Correct
+c-props-correct	c-kc	  3.11.6.2 Selector Value OK
+key-selector-subset	c-kc	  3.11.6.3 Fields Value OK
+key-field-subset	3-schema-component-details	           3.12 Type Alternatives
+3-12-1-the-type-alternative-schema-component	key-field-subset	  3.12.1 The Type Alternative Schema Component
+tac-type_definition	key-field-subset	  3.12.2 XML Representation of Type Alternative Schema Components
+element-alternative	key-field-subset	  3.12.3 Constraints on XML Representations of Type Alternatives
+anchor11230	key-field-subset	  3.12.4 Type Alternative Validation Rules
+anchor11073a	key-field-subset	  3.12.5 Type Alternative Information Set Contributions
+3-12-6-constraints-on-type-alternative-schema-components	key-field-subset	  3.12.6 Constraints on Type Alternative Schema Components
+ta-ConstructorFunction	3-schema-component-details	           3.13 Assertions
+3-13-1-the-assertion-schema-component	ta-ConstructorFunction	  3.13.1 The Assertion Schema Component
+anchor12127	ta-ConstructorFunction	  3.13.2 XML Representation of Assertion Schema Components
+element-assert	ta-ConstructorFunction	  3.13.3 Constraints on XML Representations of Assertions
+3-13-4-assertion-validation-rules	ta-ConstructorFunction	  3.13.4 Assertion Validation Rules
+3-13-4-1-assertion-satisfied	3-13-4-assertion-validation-rules	  3.13.4.1 Assertion Satisfied
+c-as-partialpsvi	3-13-4-assertion-validation-rules	  3.13.4.2 XPath Evaluation
+anchor11073d	ta-ConstructorFunction	  3.13.5 Assertion Information Set Contributions
+3-13-6-constraints-on-assertion-schema-components	ta-ConstructorFunction	  3.13.6 Constraints on Assertion Schema Components
+3-13-6-1-assertion-properties-correct	3-13-6-constraints-on-assertion-schema-components	  3.13.6.1 Assertion Properties Correct
+anchor6541	3-13-6-constraints-on-assertion-schema-components	  3.13.6.2 XPath Valid
+xpath-valid	3-schema-component-details	           3.14 Notation Declarations
+3-14-1-the-notation-declaration-schema-component	xpath-valid	  3.14.1 The Notation Declaration Schema Component
+nd-public_identifier	xpath-valid	  3.14.2 XML Representation of Notation Declaration Schema Components
+element-notation	xpath-valid	  3.14.3 Constraints on XML Representations of Notation Declarations
+3-14-4-notation-declaration-validation-rules	xpath-valid	  3.14.4 Notation Declaration Validation Rules
+3-14-5-notation-declaration-information-set-contributions	xpath-valid	  3.14.5 Notation Declaration Information Set Contributions
+e-notation_public	xpath-valid	  3.14.6 Constraints on Notation Declaration Schema Components
+n-props-correct	3-schema-component-details	           3.15 Annotations
+3-15-1-the-annotation-schema-component	n-props-correct	  3.15.1 The Annotation Schema Component
+ac	n-props-correct	  3.15.2 XML Representation of Annotation Schema Components
+key-am-one	n-props-correct	  3.15.3 Constraints on XML Representations of Annotations
+3-15-4-annotation-validation-rules	n-props-correct	  3.15.4 Annotation Validation Rules
+3-15-5-annotation-information-set-contributions	n-props-correct	  3.15.5 Annotation Information Set Contributions
+3-15-6-constraints-on-annotation-schema-components	n-props-correct	  3.15.6 Constraints on Annotation Schema Components
+an-props-correct	3-schema-component-details	           3.16 Simple Type Definitions
+3-16-1-the-simple-type-definition-schema-component	an-props-correct	  3.16.1 The Simple Type Definition Schema Component
+std-member_type_definitions	an-props-correct	  3.16.2 XML Representation of Simple Type Definition Schema Components
+element-union	std-member_type_definitions	  3.16.2.1 Common mapping rules for Simple Type Definitions
+anchor11290a	std-member_type_definitions	  3.16.2.2 Mapping Rules for Atomic Simple Type Definitions
+std-ancestor	std-member_type_definitions	  3.16.2.3 Mapping Rules for Lists
+std.list.p	std-member_type_definitions	  3.16.2.4 Mapping Rules for Unions
+std.union.p	an-props-correct	  3.16.3 Constraints on XML Representations of Simple Type Definitions
+src-simple-type	an-props-correct	  3.16.4 Simple Type Definition Validation Rules
+key-vde	an-props-correct	  3.16.5 Simple Type Definition Information Set Contributions
+3-16-6-constraints-on-simple-type-definition-schema-components	an-props-correct	  3.16.6 Constraints on Simple Type Definition Schema Components
+3-16-6-1-simple-type-definition-properties-correct	3-16-6-constraints-on-simple-type-definition-schema-components	  3.16.6.1 Simple Type Definition Properties Correct
+st-props-correct	3-16-6-constraints-on-simple-type-definition-schema-components	  3.16.6.2 Derivation Valid (Restriction, Simple)
+cd-st-restriction	3-16-6-constraints-on-simple-type-definition-schema-components	  3.16.6.3 Type Derivation OK (Simple)
+member_as_derived	3-16-6-constraints-on-simple-type-definition-schema-components	  3.16.6.4 Simple Type Restriction (Facets)
+fr2	an-props-correct	  3.16.7 Built-in Simple Type Definitions
+3-16-7-1-xs-anysimpletype	fr2	  3.16.7.1  xs:anySimpleType 
+simple-ur-type-itself	fr2	  3.16.7.2  xs:anyAtomicType 
+aat-def	fr2	  3.16.7.3  xs:error 
+xsd-error-tableau	fr2	  3.16.7.4 Built-in primitive datatypes
+key-automatic	fr2	  3.16.7.5 Other built-in datatypes
+dummy-ddef	3-schema-component-details	        3.17 Schemas as a Whole
+3-17-1-the-schema-itself	dummy-ddef	  3.17.1 The Schema Itself
+s-identity-constraint_definitions	dummy-ddef	  3.17.2 XML Representations of Schemas
+anchor5918	s-identity-constraint_definitions	  3.17.2.1 References to Schema Components
+key-resolve	s-identity-constraint_definitions	  3.17.2.2 References to Schema Components from Elsewhere
+anchor5167a1	dummy-ddef	  3.17.3 Constraints on XML Representations of Schemas
+3-17-4-validation-rules-for-schemas-as-a-whole	dummy-ddef	  3.17.4 Validation Rules for Schemas as a Whole
+3-17-5-schema-information-set-contributions	dummy-ddef	  3.17.5 Schema Information Set Contributions
+3-17-5-1-schema-information	3-17-5-schema-information-set-contributions	  3.17.5.1 Schema Information
+sd-document	3-17-5-schema-information-set-contributions	  3.17.5.2 ID/IDREF Table
+iib-binding	dummy-ddef	  3.17.6 Constraints on Schemas as a Whole
+3-17-6-1-schema-properties-correct	iib-binding	  3.17.6.1 Schema Properties Correct
+c-nmd	iib-binding	  3.17.6.2 QName resolution (Schema Document)
+cl.qnr.nsdeclared	iib-binding	  3.17.6.3 QName resolution (Instance)
+cvc-resolve-instance	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  4 Schemas and Namespaces: Access and Composition
+4-1-layer-1-summary-of-the-schema-validity-assessment-core	cvc-resolve-instance	        4.1 Layer 1: Summary of the Schema-validity Assessment Core
+4-2-layer-2-schema-documents-namespaces-and-composition	cvc-resolve-instance	           4.2 Layer 2: Schema Documents, Namespaces and Composition
+4-2-1-basic-concepts-of-schema-construction-and-composition	4-2-layer-2-schema-documents-namespaces-and-composition	  4.2.1 Basic concepts of schema construction and composition
+key-redefine-pre-processing	4-2-layer-2-schema-documents-namespaces-and-composition	  4.2.2 Conditional inclusion
+src-cip	4-2-layer-2-schema-documents-namespaces-and-composition	  4.2.3 Assembling a schema for a single target namespace from       multiple schema definition documents        ( <include> )
+c-incl-ns-capture	4-2-layer-2-schema-documents-namespaces-and-composition	  4.2.4 Including modified component definitions ( <redefine> )
+icr-c12	4-2-layer-2-schema-documents-namespaces-and-composition	  4.2.5 Overriding component definitions ( <override> )
+anchor10652	4-2-layer-2-schema-documents-namespaces-and-composition	  4.2.6 References to schema components across namespaces ( <import> )
+element-import	anchor10652	  4.2.6.1 Licensing References to Components Across Namespaces
+eg.import.html	anchor10652	  4.2.6.2 Providing Hints for Imported Schema Document Locations
+c-ivs	cvc-resolve-instance	        4.3 Layer 3: Schema Document Access and Web-interoperability
+4-3-1-standards-for-representation-of-schemas-and-retrieval-of-schema-documents-on-the-web	c-ivs	  4.3.1 Standards for representation of schemas and retrieval of schema documents on the Web
+anchor5167a2	c-ivs	  4.3.2 How schema definitions are located on the Web
+5-schemas-and-schema-validity-assessment	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  5 Schemas and Schema-validity Assessment
+5-1-errors-in-schema-construction-and-structure	5-schemas-and-schema-validity-assessment	        5.1 Errors in Schema Construction and Structure
+5-2-assessing-schema-validity	5-schemas-and-schema-validity-assessment	           5.2 Assessing Schema-Validity
+key-vr	5-schemas-and-schema-validity-assessment	           5.3 Missing Sub-components
+5-4-responsibilities-of-schema-aware-processors	5-schemas-and-schema-validity-assessment	        5.4 Responsibilities of Schema-aware Processors
+a-schema-for-schema-documents-structures-normative	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  A Schema for Schema Documents (Structures) (normative)
+annotation	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  B Outcome Tabulations (normative)
+b-1-validation-rules	annotation	        B.1 Validation Rules
+b-2-contributions-to-the-post-schema-validation-infoset	annotation	           B.2 Contributions to the post-schema-validation infoset
+b-3-schema-representation-constraints	annotation	           B.3 Schema Representation Constraints
+b-4-schema-component-constraints	annotation	        B.4 Schema Component Constraints
+c-terminology-for-implementation-defined-features-normative	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  C Terminology for implementation-defined features (normative)
+c-1-subset-of-the-post-schema-validation-infoset	c-terminology-for-implementation-defined-features-normative	        C.1 Subset of the Post-schema-validation Infoset
+dt-full_instance_subset	c-terminology-for-implementation-defined-features-normative	           C.2  Terminology of schema construction 
+c-2-1-identifying-locations-where-components-are-sought	dt-full_instance_subset	  C.2.1 Identifying locations where components are sought
+c-2-2-identifying-methods-of-indirection	dt-full_instance_subset	  C.2.2 Identifying methods of indirection
+c-2-3-identifying-the-key-for-use-in-indirection	dt-full_instance_subset	  C.2.3 Identifying the key for use in indirection
+c-2-4-identifying-when-to-stop-searching	dt-full_instance_subset	  C.2.4 Identifying when to stop searching
+c-2-5-identifying-how-to-react-to-failure	dt-full_instance_subset	  C.2.5 Identifying how to react to failure
+c-3-other-implementation-defined-features	c-terminology-for-implementation-defined-features-normative	        C.3 Other Implementation-defined Features
+xml-1.1-based	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  D Required Information Set Items and Properties (normative)
+e-checklists-of-implementation-defined-and-implementation-dependent-features-normative	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  E Checklists of implementation-defined and implementation-dependent features (normative)
+e-1-checklist-of-implementation-defined-features	e-checklists-of-implementation-defined-and-implementation-dependent-features-normative	        E.1 Checklist of implementation-defined features
+anchor11076	e-checklists-of-implementation-defined-and-implementation-dependent-features-normative	        E.2 Checklist of implementation-dependent features
+key-impl-dep	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  F Stylesheets for Composing Schema Documents (Normative)
+f-1-transformation-for-chameleon-inclusion	key-impl-dep	        F.1 Transformation for Chameleon Inclusion
+xslt-chameleon	key-impl-dep	        F.2 Transformation for  xs:override 
+xslt-override	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  G Changes since version 1.0 (non-normative)
+g-1-changes-made-since-version-1-0	xslt-override	        G.1 Changes  made since version 1.0
+g-1-1-relationship-between-xsd-and-other-specifications	g-1-changes-made-since-version-1-0	  G.1.1 Relationship between XSD and other specifications
+g-1-2-xsd-versions	g-1-changes-made-since-version-1-0	  G.1.2 XSD versions
+g-1-3-changes-to-content-models	g-1-changes-made-since-version-1-0	  G.1.3 Changes to content models
+g-1-4-assertions-and-xpath	g-1-changes-made-since-version-1-0	  G.1.4 Assertions and XPath
+g-1-5-derivation-of-complex-types	g-1-changes-made-since-version-1-0	  G.1.5 Derivation of complex types
+g-1-6-changes-to-complex-type-definitions	g-1-changes-made-since-version-1-0	  G.1.6 Changes to complex type definitions
+g-1-7-id-idref-and-related-types	g-1-changes-made-since-version-1-0	  G.1.7 ID, IDREF, and related types
+g-1-8-simple-type-definitions	g-1-changes-made-since-version-1-0	  G.1.8 Simple type definitions
+g-1-9-element-declarations	g-1-changes-made-since-version-1-0	  G.1.9 Element declarations
+g-1-10-attribute-declarations	g-1-changes-made-since-version-1-0	  G.1.10 Attribute declarations
+g-1-11-component-structure	g-1-changes-made-since-version-1-0	  G.1.11 Component structure
+g-1-12-the-process-of-validation	g-1-changes-made-since-version-1-0	  G.1.12 The process of validation
+anchor11764d	g-1-changes-made-since-version-1-0	  G.1.13 The   &#183; post-schema-validation infoset &#183;  
+g-1-14-conformance	g-1-changes-made-since-version-1-0	  G.1.14 Conformance
+g-1-15-schema-composition	g-1-changes-made-since-version-1-0	  G.1.15 Schema composition
+g-1-16-other-substantive-changes	g-1-changes-made-since-version-1-0	  G.1.16 Other substantive changes
+g-1-17-clarifications-and-editorial-changes	g-1-changes-made-since-version-1-0	  G.1.17 Clarifications and editorial changes
+anchor10236	xslt-override	        G.2 Issues not resolved
+h-glossary-non-normative	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  H Glossary (non-normative)
+gl-c-deepe	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  I DTD for Schemas (non-normative)
+dtdfsd	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  J Analysis of the Unique Particle Attribution Constraint (non-normative)
+key-overlap	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  K XSD Language Identifiers (non-normative)
+l-references	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  L References
+l-1-normative	l-references	        L.1 Normative
+bib-xslt2	l-references	        L.2 Non-normative
+schema2e-1	w3c-xml-schema-definition-language-xsd-1-1-part-1-structures	  M Acknowledgements (non-normative)
+PRODUCTIONS
+PROVISIONS
+g-1-15-schema-composition	MAY	Schema processors are now explicitly recommended to provide a user option to control whether the processor attempts to dereference schema locations indicated in schemaLocation attributes in the instance document being validated; this resolves issue 5476 xsi:schemaLocation should be a hint, should be MAY not SHOULD .
+gl-c-deepe	REQUIRED	--> <!-- If anyAttribute appears in one or more referenced attributeGroups and/or explicitly, the intersection of the permissions is used --> <!ELEMENT %complexContent; ((%annotation;)?, (%restriction;|%extension;))> <!ATTLIST %complexContent; mixed (true|false) #IMPLIED id ID #IMPLIED %complexContentAttrs;> <!ELEMENT %openContent; ((%annotation;)?, (%any;)?)> <!ATTLIST %openContent; mode (none|interleave|suffix) 'interleave' id ID #IMPLIED %openContentAttrs;> <!-- restriction should use the branch defined above, not the simple one from part2; extension should use the full model --> <!ELEMENT %simpleContent; ((%annotation;)?, (%restriction;|%extension;))> <!ATTLIST %simpleContent; id ID #IMPLIED %simpleContentAttrs;> <!-- restriction should use the simple branch from part2, not the one defined above; extension should have no particle --> <!ELEMENT %extension; ((%annotation;)?, (%particleAndAttrs;))> <!ATTLIST %extension; base %QName; #REQUIRED id ID #IMPLIED %extensionAttrs;> <!-- an element is declared by either: a name and a type (either nested or referenced via the type attribute) or a ref to an existing element declaration --> <!ELEMENT %element; ((%annotation;)?, (%complexType;| %simpleType;)?, (%alternative;)*, (%unique; | %key; | %keyref;)*)> <!-- simpleType or complexType only if no type|ref attribute --> <!-- ref not allowed at top level --> <!ATTLIST %element; name %NCName; #IMPLIED id ID #IMPLIED ref %QName; #IMPLIED type %QName; #IMPLIED minOccurs %nonNegativeInteger; #IMPLIED maxOccurs CDATA #IMPLIED nillable %boolean; #IMPLIED substitutionGroup %QName; #IMPLIED abstract %boolean; #IMPLIED final %complexDerivationSet; #IMPLIED block %blockSet; #IMPLIED default CDATA #IMPLIED fixed CDATA #IMPLIED form %formValues; #IMPLIED targetNamespace %URIref; #IMPLIED %elementAttrs;> <!-- type and ref are mutually exclusive.
+gl-c-deepe	REQUIRED	ref iff not top level --> <!-- better reference mechanisms --> <!ELEMENT %unique; ((%annotation;)?, %selector;, (%field;)+)> <!ATTLIST %unique; name %NCName; #IMPLIED ref %QName; #IMPLIED id ID #IMPLIED %uniqueAttrs;> <!ELEMENT %key; ((%annotation;)?, %selector;, (%field;)+)> <!ATTLIST %key; name %NCName; #IMPLIED ref %QName; #IMPLIED id ID #IMPLIED %keyAttrs;> <!ELEMENT %keyref; ((%annotation;)?, %selector;, (%field;)+)> <!ATTLIST %keyref; name %NCName; #IMPLIED ref %QName; #IMPLIED refer %QName; #IMPLIED id ID #IMPLIED %keyrefAttrs;> <!ELEMENT %selector; ((%annotation;)?)> <!ATTLIST %selector; xpath %XPathExpr; #REQUIRED xpathDefaultNamespace CDATA #IMPLIED id ID #IMPLIED %selectorAttrs;> <!ELEMENT %field; ((%annotation;)?)> <!ATTLIST %field; xpath %XPathExpr; #REQUIRED xpathDefaultNamespace CDATA #IMPLIED id ID #IMPLIED %fieldAttrs;> <!-- co-constraint assertions --> <!ELEMENT %assert; ((%annotation;)?)> <!ATTLIST %assert; test %XPathExpr; #REQUIRED id ID #IMPLIED xpathDefaultNamespace CDATA #IMPLIED %assertAttrs;> <!-- Schema combination mechanisms --> <!ELEMENT %include; (%annotation;)?> <!ATTLIST %include; schemaLocation %URIref; #REQUIRED id ID #IMPLIED %includeAttrs;> <!ELEMENT %import; (%annotation;)?> <!ATTLIST %import; namespace %URIref; #IMPLIED schemaLocation %URIref; #IMPLIED id ID #IMPLIED %importAttrs;> <!ELEMENT %redefine; (%annotation; | %simpleType; | %complexType; | %attributeGroup; | %group;)*> <!ATTLIST %redefine; schemaLocation %URIref; #REQUIRED id ID #IMPLIED %redefineAttrs;> <!ELEMENT %override; ((%annotation;)?, ((%simpleType; | %complexType; | %group; | %attributeGroup;) | %element; | %attribute; | %notation;)*)> <!ATTLIST %override; schemaLocation %URIref; #REQUIRED id ID #IMPLIED %overrideAttrs;> <!ELEMENT %notation; (%annotation;)?> <!ATTLIST %notation; name %NCName; #REQUIRED id ID #IMPLIED public CDATA #REQUIRED system %URIref; #IMPLIED %notationAttrs;> <!-- Annotation is either application information or documentation --> <!-- By having these here they are available for datatypes as well as all the structures elements --> <!ELEMENT %annotation; (%appinfo; | %documentation;)*> <!ATTLIST %annotation; %annotationAttrs;> <!-- User must define annotation elements in internal subset for this to work --> <!ELEMENT %appinfo; ANY> <!-- too restrictive --> <!ATTLIST %appinfo; source %URIref; #IMPLIED id ID #IMPLIED %appinfoAttrs;> <!ELEMENT %documentation; ANY> <!-- too restrictive --> <!ATTLIST %documentation; source %URIref; #IMPLIED id ID #IMPLIED xml:lang CDATA #IMPLIED %documentationAttrs;> <!NOTATION XMLSchemaStructures PUBLIC 'structures' 'http://www.w3.org/2001/XMLSchema.xsd' > <!NOTATION XML PUBLIC 'REC-xml-1998-0210' 'http://www.w3.org/TR/1998/REC-xml-19980210' > <!-- In keeping with the XML Schema WG's standard versioning policy, this DTD will persist at the URI http://www.w3.org/2012/04/XMLSchema.dtd.
