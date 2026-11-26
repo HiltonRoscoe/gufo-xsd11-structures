@@ -233,9 +233,10 @@ xsdstr:Schema a owl:Class , gufo:AbstractIndividualType ;
 
 # ---------------------------------------------------------------------------
 # Powertypes. Higher-order types. Not elements. Not information items.
-# A specific declaration is a higher-order type. It categorizes element items.
-# It is not a subclass of the information item, and it is not an abstract
-# individual. The powertype categorizes the information-item class.
+# A specific declaration is explicitly an instance of the powertype and a
+# higher-order type. It is not a subclass of the information item, and it is
+# not an abstract individual. The powertype categorizes the information-item
+# class. Information items are instances of the specific declaration.
 # ---------------------------------------------------------------------------
 
 xsdstr:ElementDeclaration a owl:Class , gufo:Type ;

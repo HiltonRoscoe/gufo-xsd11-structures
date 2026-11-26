@@ -45,7 +45,12 @@
     cq:sparql """
         PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
         PREFIX gufo: <http://purl.org/nemo/gufo#>
-        ASK { xsdstr:purchaseOrderDeclaration a xsdstr:ElementDeclaration , gufo:Type }
+        ASK {
+          xsdstr:purchaseOrderDeclaration a xsdstr:ElementDeclaration , gufo:Type .
+          xsdstr:quantityDeclaration a xsdstr:ElementDeclaration , gufo:Type .
+          xsdstr:purchaseOrderType a xsdstr:ComplexTypeDefinition , gufo:Type .
+          xsdstr:codeAttributeDeclaration a xsdstr:AttributeDeclaration , gufo:Type .
+        }
         """ .
 
 <https://hiltonroscoe.com/ns/gufo/xsdstr#cq-sample-item-matches-declaration> a cq:Question ;
@@ -56,7 +61,11 @@
     cq:sparql """
         PREFIX xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#>
         PREFIX infoset: <https://hiltonroscoe.com/ns/gufo/infoset#>
-        ASK { xsdstr:purchaseOrderItem a xsdstr:purchaseOrderDeclaration , infoset:ElementInformationItem }
+        ASK {
+          xsdstr:purchaseOrderItem a xsdstr:purchaseOrderDeclaration , infoset:ElementInformationItem .
+          xsdstr:purchaseOrderTypedItem a xsdstr:purchaseOrderType , infoset:ElementInformationItem .
+          xsdstr:codeAttributeItem a xsdstr:codeAttributeDeclaration , infoset:AttributeInformationItem .
+        }
         """ .
 
 <https://hiltonroscoe.com/ns/gufo/xsdstr#cq-assertion-is-constraint> a cq:Question ;

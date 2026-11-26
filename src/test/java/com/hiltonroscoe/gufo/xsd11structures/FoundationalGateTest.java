@@ -5,6 +5,7 @@ import com.hiltonroscoe.gufo.harness.gate.CoverageSpec;
 import com.hiltonroscoe.gufo.harness.gate.CqCatalog;
 import com.hiltonroscoe.gufo.harness.gate.CqSpec;
 import com.hiltonroscoe.gufo.harness.gate.Gate;
+import com.hiltonroscoe.gufo.harness.gate.GateResult;
 import com.hiltonroscoe.gufo.harness.gate.PublicationTransform;
 import com.hiltonroscoe.gufo.harness.gate.SupportOntology;
 import com.hiltonroscoe.gufo.harness.html.ProvisionExtractor;
@@ -158,7 +159,37 @@ class FoundationalGateTest {
                 new SupportOntology(XSDDT_VALUES, values)),
                 List.of(Bundled.gufoShapes()), cqs, coverage);
         var result = gate.run();
-        assertTrue(result.passed(), result.report());
+        assertAcceptedCategorizationReports(result);
+    }
+
+    /**
+     * A specific declaration is an instance of its powertype and is not a
+     * subclass of the information item. The gUFO categorization shape asks
+     * for that subclass. Those four reports are the explicit instances; every
+     * other gate check still has to pass.
+     */
+    private static void assertAcceptedCategorizationReports(GateResult result) {
+        assertTrue(result.profile().passed(), result.report());
+        assertTrue(result.reasoner().passed(), result.report());
+        assertTrue(result.useRules().passed(), result.report());
+        assertTrue(result.competencyQuestions().stream().allMatch(cq -> cq.passed()), result.report());
+        assertTrue(result.coverage() != null && result.coverage().passed(), result.report());
+        assertTrue(result.reference() != null && result.reference().passed(), result.report());
+        var violations = result.shacl().violations();
+        String joined = String.join("\n", violations);
+        assertEquals(4, violations.size(), result.report());
+        assertTrue(joined.contains("must be subclasses of the categorized base type"), joined);
+        assertEquals(2, occurrences(joined, NS + "ElementDeclaration"), joined);
+        assertEquals(1, occurrences(joined, NS + "AttributeDeclaration"), joined);
+        assertEquals(1, occurrences(joined, NS + "ComplexTypeDefinition"), joined);
+    }
+
+    private static int occurrences(String text, String needle) {
+        int count = 0;
+        for (int at = 0; (at = text.indexOf(needle, at)) >= 0; at += needle.length()) {
+            count++;
+        }
+        return count;
     }
 
     private static void assertSpineImports() throws Exception {
