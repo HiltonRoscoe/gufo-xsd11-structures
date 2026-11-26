@@ -10,7 +10,7 @@ W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C Recommendat
 
 ## Component decision
 
-An element declaration is a powertype over element information items. It is a `gufo:Type`. It is not an element and not a subclass of the element information item. An assertion is a `markup:Constraint`. A validation outcome is a situation. A validation run is an event. The processor is an object. There is no class named Document.
+An element declaration is a powertype over element information items. It is a `gufo:Type`. It is not an element and not a subclass of the element information item. An assertion is a `markup:Constraint`. A validation outcome is a situation. A validation run is an event. The processor is an object. There is no class named Document. The components module imports the validation module. `ValidationRun` stays declared there, so the disjointness in the components module is OWL 2 DL when that module is loaded on its own. The class is not copied.
 
 ## Reference decisions
 
