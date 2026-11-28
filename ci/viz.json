@@ -1,0 +1,9 @@
+{
+  "title": "gufo-xsd11-structures",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "components": "components.ttl",
+    "validation": "validation.ttl"
+  }
+}
