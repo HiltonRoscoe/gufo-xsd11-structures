@@ -1,0 +1,29 @@
+machine SchemaAssessment /* Abstract machine for clauses 5.2 and 3.2. Assessing an attribute ends with validity valid, invalid, or notKnown. The element outcome is a different carrier and is not weakened into this event. */
+
+sees XsdstrAssessment
+
+variables
+  phase /* Current validity phase. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event assess /* Assess one attribute. Clause 3.2.5.1 sets validity from strict assessment and local validity. */
+  any attr declaration schema processor
+  where
+  @grd_phase phase=pending
+  @grd_attr attr∈Attribute
+  @grd_declaration declaration∈AttributeDeclaration
+  @grd_schema schema∈Schema
+  @grd_processor processor∈Processor
+  then
+  @act_phase phase :∈ {valid,invalid,notKnown}
+  end
+
+end

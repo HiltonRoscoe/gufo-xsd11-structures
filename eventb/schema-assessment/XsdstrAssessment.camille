@@ -1,0 +1,23 @@
+context XsdstrAssessment /* Shallow context for schema-validity assessment of an attribute. Attribute, AttributeDeclaration, Schema, and Processor are the carrier sets a guard quantifies over. Phase is machine state and is not a gUFO class. attributeValid and attributeStrict are characteristic functions. They are not second validity classes. The element outcome stays recorded. This context does not copy a process-contents enumeration. */
+
+sets
+  Attribute /* Individuals of infoset:AttributeInformationItem. The item is not the declaration. */
+  AttributeDeclaration /* Individuals of xsdstr:AttributeDeclaration. The declaration is a powertype, not the item. */
+  Schema /* Individuals of xsdstr:Schema. The schema is not the schema document. */
+  Processor /* Individuals of xsdstr:SchemaProcessor. The processor is not the run. */
+  Phase /* Validity phase. Not an OWL class. notKnown is not a third situation type. */
+
+constants
+  pending
+  valid
+  invalid
+  notKnown
+  attributeValid
+  attributeStrict
+
+axioms
+  @phases partition(Phase,{pending},{valid},{invalid},{notKnown}) /* The assessment is pending, or it has ended valid, invalid, or notKnown. */
+  @attr_valid attributeValid∈Attribute×AttributeDeclaration→BOOL /* TRUE exactly when the attribute is locally valid with respect to the declaration. */
+  @attr_strict attributeStrict∈Attribute×Schema→BOOL /* TRUE exactly when the attribute was strictly assessed. */
+
+end

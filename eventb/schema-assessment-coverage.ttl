@@ -1,0 +1,469 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xsdstr: <https://hiltonroscoe.com/ns/gufo/xsdstr#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+
+# Clause-by-clause Event-B coverage for XSD 1.1 Part 1.
+# Not part of the reasoned ontology. Imports only the Event-B coverage vocabulary.
+# The development is eventb/schema-assessment/. Datatype assessment, markup, and the infoset are not restated.
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "gUFO-XSD 1.1 Part 1 Event-B coverage"@en ;
+    rdfs:comment "Sentences of the structures recommendation considered for Rodin. No reasoned module imports this document."@en .
+
+xsdstr:EventB-attribute a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "context" ;
+    ebcov:subject infoset:AttributeInformationItem ;
+    ebcov:rodinComponent "XsdstrAssessment.buc" ;
+    ebcov:rodinElement "Attribute" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun; carrier: https://hiltonroscoe.com/ns/gufo/infoset#AttributeInformationItem; class: Transition; claim: the assessment quantifies over an attribute information item. The item stays an abstract individual and is not the attribute declaration."@en ;
+    rdfs:label "assessment attribute carrier"@en .
+
+xsdstr:EventB-attribute-declaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "context" ;
+    ebcov:subject xsdstr:AttributeDeclaration ;
+    ebcov:rodinComponent "XsdstrAssessment.buc" ;
+    ebcov:rodinElement "AttributeDeclaration" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#AttributeDeclaration; class: Transition; claim: the assessment quantifies over an attribute declaration. The declaration stays a powertype and is not the information item."@en ;
+    rdfs:label "assessment attribute declaration carrier"@en .
+
+xsdstr:EventB-schema a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "context" ;
+    ebcov:subject xsdstr:Schema ;
+    ebcov:rodinComponent "XsdstrAssessment.buc" ;
+    ebcov:rodinElement "Schema" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#Schema; class: Transition; claim: assessment is against one schema. The schema stays an abstract individual and is not the schema document."@en ;
+    rdfs:label "assessment schema carrier"@en .
+
+xsdstr:EventB-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "context" ;
+    ebcov:subject xsdstr:SchemaProcessor ;
+    ebcov:rodinComponent "XsdstrAssessment.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaProcessor; class: Transition; claim: a schema processor performs the assessment. The processor stays an object and is not the run."@en ;
+    rdfs:label "assessment processor carrier"@en .
+
+xsdstr:EventB-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XsdstrAssessment.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun; carrier: none; class: Transition; claim: pending, valid, invalid, and notKnown are machine state. They are not a gUFO class. notKnown is not a third situation type beside the valid and invalid outcomes."@en ;
+    rdfs:label "assessment phase"@en .
+
+xsdstr:EventB-attribute-valid a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XsdstrAssessment.buc" ;
+    ebcov:rodinElement "attributeValid" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun; carrier: none; class: Transition; claim: attributeValid is the characteristic function of local validity of an attribute against a declaration. It is not a second declaration class. The datatype lexical check stays the datatypes assessment and is not restated."@en ;
+    rdfs:label "attribute local-validity function"@en .
+
+xsdstr:EventB-attribute-strict a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XsdstrAssessment.buc" ;
+    ebcov:rodinElement "attributeStrict" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun; carrier: none; class: Transition; claim: attributeStrict is the characteristic function of strict assessment of an attribute against a schema. It is not a second processor class."@en ;
+    rdfs:label "attribute strict-assessment function"@en .
+
+xsdstr:EventB-phase-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "SchemaAssessment.bum" ;
+    ebcov:rodinElement "phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun; carrier: none; class: Transition; claim: phase is absent as a settled validity until the assessment. The variable is not a second class and it does not replace the functional links on the run."@en ;
+    rdfs:label "assessment phase variable"@en .
+
+xsdstr:EventB-assess a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "SchemaAssessment.bum" ;
+    ebcov:rodinElement "assess" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "attr∈Attribute" ;
+    ebcov:guard "declaration∈AttributeDeclaration" ;
+    ebcov:guard "schema∈Schema" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:action "phase :∈ {valid,invalid,notKnown}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun; carrier: none; class: Transition; claim: phase=pending, after valid, invalid, or notKnown. Clause 5.2 assesses a validation root, and clause 3.2.5.1 sets an assessed attribute to one of those three validity values."@en ;
+    rdfs:label "assessment event"@en .
+
+xsdstr:EventB-accept a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SchemaAssessment_flag.bum" ;
+    ebcov:rodinElement "accept" ;
+    ebcov:refines "assess" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "attr∈Attribute" ;
+    ebcov:guard "declaration∈AttributeDeclaration" ;
+    ebcov:guard "schema∈Schema" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "attributeStrict(attr↦schema)=TRUE" ;
+    ebcov:guard "attributeValid(attr↦declaration)=TRUE" ;
+    ebcov:action "phase ≔ valid" ;
+    ebcov:action "failed ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun; carrier: none; class: Transition; claim: phase=pending, attributeStrict(attr↦schema)=TRUE, and attributeValid(attr↦declaration)=TRUE, after valid. That is the strict and locally valid direction of the attribute outcome."@en ;
+    rdfs:label "attribute accept refinement"@en .
+
+xsdstr:EventB-reject a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SchemaAssessment_flag.bum" ;
+    ebcov:rodinElement "reject" ;
+    ebcov:refines "assess" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "attr∈Attribute" ;
+    ebcov:guard "declaration∈AttributeDeclaration" ;
+    ebcov:guard "schema∈Schema" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "attributeStrict(attr↦schema)=TRUE" ;
+    ebcov:guard "attributeValid(attr↦declaration)=FALSE" ;
+    ebcov:action "phase ≔ invalid" ;
+    ebcov:action "failed ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun; carrier: none; class: Transition; claim: phase=pending, attributeStrict(attr↦schema)=TRUE, and attributeValid(attr↦declaration)=FALSE, after invalid. The other direction of a strictly assessed attribute. An unguarded rejection would drop local validity."@en ;
+    rdfs:label "attribute reject refinement"@en .
+
+xsdstr:EventB-unknown a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SchemaAssessment_flag.bum" ;
+    ebcov:rodinElement "unknown" ;
+    ebcov:refines "assess" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "attr∈Attribute" ;
+    ebcov:guard "declaration∈AttributeDeclaration" ;
+    ebcov:guard "schema∈Schema" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "attributeStrict(attr↦schema)=FALSE" ;
+    ebcov:action "phase ≔ notKnown" ;
+    ebcov:action "failed ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun; carrier: none; class: Transition; claim: phase=pending and attributeStrict(attr↦schema)=FALSE, after notKnown. An attribute that was not strictly assessed does not become valid or invalid."@en ;
+    rdfs:label "attribute notKnown refinement"@en .
+
+xsdstr:EventB-failed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SchemaAssessment_flag.bum" ;
+    ebcov:rodinElement "failed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun; carrier: none; class: Transition; claim: failed is the machine view of an invalid attribute assessment. xsdstr:InvalidOutcome stays a situation type, and the flag is not a second situation class."@en ;
+    rdfs:label "assessment failed flag"@en .
+
+xsdstr:EventB-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SchemaAssessment_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun; carrier: none; class: Transition; claim: phase=invalid exactly when failed=TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "assessment gluing invariant"@en .
+
+xsdstr:EventB-element-outcome a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject infoset:ElementInformationItem ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun; carrier: https://hiltonroscoe.com/ns/gufo/infoset#ElementInformationItem; class: Transition; claim: when the element was strictly assessed, was locally valid, no child or attribute has validity invalid, and no strict-wildcard descendant has validity notKnown, validity becomes valid; a strictly assessed element that fails one of those is invalid; otherwise validity is notKnown. The checker rejects that assignment: not Event-B text at '∣' in validity ≔ {valid∣strictlyAssessed(item↦schema)=TRUE∧locallyValid(item↦declaration)=TRUE∧children∩{invalid}=∅∧wildcards∩{notKnown}=∅}. A boolean in place of the descendant condition would drop the outcome rule."@en ;
+    rdfs:label "element assessment outcome"@en .
+
+xsdstr:EventB-invocation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.2 names five ways to invoke assessment and does not choose which interfaces a conforming processor provides. Lax and strict wildcard invocation produce the same post-schema-validation result. This development does not add an invocation-mode phase."@en ;
+    rdfs:label "5.2 invocation interfaces"@en .
+
+xsdstr:EventB-restart a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.2 has nothing normative to say about a second assessment episode. Restarting may overwrite an earlier contribution. The edition does not choose one after-state for that restart, so this development adds no second run."@en ;
+    rdfs:label "5.2 repeated assessment"@en .
+
+xsdstr:EventB-application-success a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 5.2 leaves what counts as a successful outcome of validation to the application. The edition does not choose that success value. The validity phase is not that application decision."@en ;
+    rdfs:label "5.2 application success"@en .
+
+xsdstr:EventB-1_1-recommendation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:Xsd11StructuresRecommendation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#Xsd11StructuresRecommendation; class: Classification; claim: inherence markup:Recommendation. This edition of 5 April 2012 is the tracked recommendation. The earlier edition, the Primer, and the component-designators Candidate Recommendation are cited and not imported."@en ;
+    rdfs:label "1.1 recommendation"@en .
+
+xsdstr:EventB-1_1-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:Xsd11StructuresLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#Xsd11StructuresLanguage; class: Classification; claim: subclass markup:FormalLanguage. The language is the components, the assessment, and the transfer syntax. It is not an event."@en ;
+    rdfs:label "1.1 language"@en .
+
+xsdstr:EventB-1_1-edge a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Clause 1.1 aims at the same assessment behavior across 1.0 and 1.1 except possibly in edge cases and in the details of the resulting post-schema-validation infoset. The edition does not choose which edge cases differ, so this development adds no compatibility phase."@en ;
+    rdfs:label "1.1 edge-case assessment"@en .
+
+xsdstr:EventB-1_4-edition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdstr:DatatypeDefinitionChoice ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#DatatypeDefinitionChoice; class: Undetermined; claim: unresolved. The choice, for one assessment, between the 1.0-based datatype definitions and the 1.1-based datatype definitions is implementation-defined. When both are supported, the choice should be under user control, and a version-label heuristic should be overridable. This development does not put an edition into the assessment machine and does not restate the XML, Namespaces, or datatype machines. usesDatatypeDefinitions stays the functional link."@en ;
+    rdfs:label "1.4 edition choice"@en .
+
+xsdstr:EventB-1_4-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:Xml10BasedDatatypes ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#Xml10BasedDatatypes; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xsdstr#Xml11BasedDatatypes. One assessment uses one of the two sets. The two classes stay disjoint. They are not individuals of an enumeration."@en ;
+    rdfs:label "1.4 datatype-definition disjointness"@en .
+
+xsdstr:EventB-1_4-characters a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:Xml10CharacterRules ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#Xml10CharacterRules; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xsdstr#Xml11CharacterRules, and functional https://hiltonroscoe.com/ns/gufo/xsdstr#usesCharacterRules. The character rules are stated locally because neither XML ontology is imported. The functional link stays. It is not a phase."@en ;
+    rdfs:label "1.4 character rules"@en .
+
+xsdstr:EventB-2_2-component a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:SchemaComponent ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent; class: Classification; claim: subclass abstract individual. A component is an individual of the abstract data model. A declaration or type definition that classifies information items is a type, and a type is not a component."@en ;
+    rdfs:label "2.2 schema component"@en .
+
+xsdstr:EventB-2_2-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:SchemaDocumentElement ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaDocumentElement; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent. The element spells a component and is not that component. Identifying them would be a conflict. spells stays the link."@en ;
+    rdfs:label "2.2 element and component"@en .
+
+xsdstr:EventB-2_3-constraint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:SchemaConstraint ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaConstraint; class: Classification; claim: subclass markup:Constraint. Clause 2.3 distinguishes component constraints, representation constraints, validation rules, and information-set contributions. The constraint is the rule, not the failure situation and not the run."@en ;
+    rdfs:label "2.3 constraint kinds"@en .
+
+xsdstr:EventB-2_4-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:SchemaProcessor ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaProcessor; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun. A processor is an object. Conformance may be claimed for schema documents, schemas, and processors. Those standing classes are not the assessment."@en ;
+    rdfs:label "2.4 processor"@en .
+
+xsdstr:EventB-2_4-annotation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdstr:Annotation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#Annotation; class: Undetermined; claim: unresolved. The effect of invalid annotation descendants on the construction of schema components is implementation-defined. The edition does not choose one effect, so this development adds no annotation phase."@en ;
+    rdfs:label "2.4 invalid annotations"@en .
+
+xsdstr:EventB-2_5-outcome a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:ValidOutcome ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#ValidOutcome; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xsdstr#InvalidOutcome. A validation outcome is a situation a run brings about. Valid and invalid stay disjoint situation types. The machine flag is not a second situation class."@en ;
+    rdfs:label "2.5 outcome situations"@en .
+
+xsdstr:EventB-2_5-documents a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:ValidationOutcome ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationOutcome; class: Classification; claim: functional validity of a root after assessment. Root-valid, deep-valid, and uniformly valid are definitions of documents in terms of validity and how far assessment was attempted. This specification imposes no requirement on documents other than schema documents, and there is no document class. The definitions are not a phase. notKnown stays distinct from valid."@en ;
+    rdfs:label "2.5 document validity terms"@en .
+
+xsdstr:EventB-3_2-powertype a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:AttributeDeclaration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#AttributeDeclaration; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/infoset#AttributeInformationItem. The declaration is a powertype over attribute information items. It is not the item and not an element."@en ;
+    rdfs:label "3.2 attribute declaration"@en .
+
+xsdstr:EventB-3_3-powertype a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:ElementDeclaration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#ElementDeclaration; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/infoset#ElementInformationItem, https://hiltonroscoe.com/ns/gufo/xsdstr#AttributeDeclaration, and https://hiltonroscoe.com/ns/gufo/xsdstr#ComplexTypeDefinition. The declaration is a powertype. nillable stays functional. hasTypeDefinition stays the link to one complex or simple type. The declaration is not the element."@en ;
+    rdfs:label "3.3 element declaration"@en .
+
+xsdstr:EventB-3_3-failure-lists a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdstr:IdentityConstraintDefinition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#IdentityConstraintDefinition; class: Undetermined; claim: unresolved. After local validity has been assessed, the failed-identity-constraint list may in practice be a subset of the constraints that failed. The edition does not choose whether the list is complete, so this development does not replace that list with a boolean."@en ;
+    rdfs:label "3.3 failed identity constraints"@en .
+
+xsdstr:EventB-3_3-failed-assertions a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdstr:Assertion ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#Assertion; class: Undetermined; claim: unresolved. The failed-assertion list may in practice be a subset of the assertions that failed. The edition does not choose whether the list is complete. The assertion stays a constraint and is not the run."@en ;
+    rdfs:label "3.3 failed assertions"@en .
+
+xsdstr:EventB-3_4-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:ComplexTypeDefinition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#ComplexTypeDefinition; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xsdstr#ElementDeclaration and https://hiltonroscoe.com/ns/gufo/infoset#ElementInformationItem. A complex type definition is a powertype over element information items. It is not the element and not the simple type definition."@en ;
+    rdfs:label "3.4 complex type"@en .
+
+xsdstr:EventB-3_4-content a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:Particle ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#Particle; class: Shape; claim: order the particles of one complex type. Attribute uses, wildcards, and particles co-exist as the content of the type. That shape is not a phase."@en ;
+    rdfs:label "3.4 content shape"@en .
+
+xsdstr:EventB-3_5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:AttributeUse ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#AttributeUse; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent. An attribute use pairs a declaration with a complex type, including whether the attribute is required. It is not a relator and not an attribute information item."@en ;
+    rdfs:label "3.5 attribute use"@en .
+
+xsdstr:EventB-3_6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:AttributeGroupDefinition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#AttributeGroupDefinition; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent. An attribute group is a named bundle of uses and wildcards. The bundle is not a phase."@en ;
+    rdfs:label "3.6 attribute group"@en .
+
+xsdstr:EventB-3_7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:ModelGroupDefinition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#ModelGroupDefinition; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent. A model group definition names a model group that particles can refer to. The definition is not the group."@en ;
+    rdfs:label "3.7 model group definition"@en .
+
+xsdstr:EventB-3_8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:ModelGroup ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#ModelGroup; class: Shape; claim: order the particles of one compositor. All, choice, and sequence are co-existing particles of one group. The group is not the element information items it constrains, and the particle list is not a phase."@en ;
+    rdfs:label "3.8 model group shape"@en .
+
+xsdstr:EventB-3_9 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:Particle ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#Particle; class: Shape; claim: order a term with its minimum and maximum occurrences. The particle, its term, and its bounds co-exist. The particle is not the element it admits. That shape is not a phase."@en ;
+    rdfs:label "3.9 particle shape"@en .
+
+xsdstr:EventB-3_9-partition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.9" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdstr:Particle ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#Particle; class: Undetermined; claim: unresolved. When nested particles each allow more than one occurrence, a sequence can be partitioned in more than one way and the edition gives no fixed rule for choosing one partition. This development does not add a partitioned phase."@en ;
+    rdfs:label "3.9 non-deterministic partition"@en .
+
+xsdstr:EventB-3_10 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:Wildcard ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#Wildcard; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent. A wildcard admits items from a namespace set. Skip, lax, and strict are properties of that component. They are not individuals in the closure, so the context does not copy them. Skip disables assessment of a child, and that condition stays inside the recorded element outcome."@en ;
+    rdfs:label "3.10 wildcard"@en .
+
+xsdstr:EventB-3_11-constraint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:IdentityConstraintDefinition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#IdentityConstraintDefinition; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaConstraint. A uniqueness, key, or key-reference constraint is the rule. It is not the run."@en ;
+    rdfs:label "3.11 identity constraint"@en .
+
+xsdstr:EventB-3_11-selector a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.11" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdstr:IdentityConstraintDefinition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#IdentityConstraintDefinition; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. The selector and the fields are XPath expressions. The nodes they select are an XDM sequence. The components document does not import that ontology. The constraint stays a constraint."@en ;
+    rdfs:label "3.11 XPath selector"@en .
+
+xsdstr:EventB-3_12-component a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:TypeAlternative ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#TypeAlternative; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent. A type alternative is a conditional alternative type on an element declaration. The component remains. It is not the selected type."@en ;
+    rdfs:label "3.12 type alternative"@en .
+
+xsdstr:EventB-3_12-test a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.12" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdstr:TypeAlternative ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#TypeAlternative; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. The test that selects an alternative is an XPath 2.0 expression evaluated against an XDM instance. No ontology models that language, and the components document does not import https://hiltonroscoe.com/ns/gufo/xdm#. This development does not add that import and does not replace the test with a phase."@en ;
+    rdfs:label "3.12 XPath test"@en .
+
+xsdstr:EventB-3_13-constraint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:Assertion ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#Assertion; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xsdstr#ValidationRun. An assertion is a constraint. It is not the event that evaluates it."@en ;
+    rdfs:label "3.13 assertion"@en .
+
+xsdstr:EventB-3_13-test a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.13" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsdstr:Assertion ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#Assertion; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xdm#. An assertion is satisfied when its test evaluates to true without a dynamic or type error. Evaluation builds an XDM instance from a partial post-schema-validation infoset. The components document does not import that ontology. The assertion stays a constraint."@en ;
+    rdfs:label "3.13 XPath test"@en .
+
+xsdstr:EventB-3_14 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.14" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:NotationDeclaration ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#NotationDeclaration; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/infoset#NotationInformationItem. The declaration names a notation. It is not the notation information item."@en ;
+    rdfs:label "3.14 notation declaration"@en .
+
+xsdstr:EventB-3_15 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.15" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:Annotation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#Annotation; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent. An annotation carries application information or documentation. It does not by itself constrain instances."@en ;
+    rdfs:label "3.15 annotation"@en .
+
+xsdstr:EventB-3_16 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.16" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xsddt:SimpleTypeDefinition ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsddt#SimpleTypeDefinition; class: Undetermined; claim: unresolved. The addressed term is declared only in https://hiltonroscoe.com/ns/gufo/xsddt#values. More than one file reaches that ontology and none imports the others: https://hiltonroscoe.com/ns/gufo/xsdstr#examples and https://hiltonroscoe.com/ns/gufo/xsdstr#foundational-abox. No closure document is chosen. The datatype lexical check stays the datatypes assessment and is not restated."@en ;
+    rdfs:label "3.16 simple type definition"@en .
+
+xsdstr:EventB-3_17 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.17" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:Schema ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#Schema; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaComponent. A schema gathers the declarations and definitions in scope for one assessment. It is not the schema document that spells it."@en ;
+    rdfs:label "3.17 schema"@en .
+
+xsdstr:EventB-3_17-sets a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.17" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:Schema ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#Schema; class: Shape; claim: order the component sets of one schema. The declarations and definitions co-exist as parts of the schema. That collection is not a phase."@en ;
+    rdfs:label "3.17 component sets"@en .
+
+xsdstr:EventB-5_4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xsdstr:ConformingProcessor ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xsdstr#ConformingProcessor; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/xsdstr#SchemaProcessor. A conforming processor meets the responsibilities of the conformance options it claims. That standing subkind is not a second assessment."@en ;
+    rdfs:label "5.4 conforming processor"@en .
+
+xsdstr:EventB-D a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "D" ;
+    ebcov:status "recorded" ;
+    ebcov:subject infoset:ElementInformationItem ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/infoset#ElementInformationItem; class: Undetermined; claim: unresolved. The addressed term is declared only in https://hiltonroscoe.com/ns/gufo/infoset#information-items. More than one file reaches that ontology and none imports the others: https://hiltonroscoe.com/ns/gufo/xsdstr#examples and https://hiltonroscoe.com/ns/gufo/xsdstr#foundational-abox. No closure document is chosen. The property tables stay with the infoset, which has no Event-B model, and are not restated."@en ;
+    rdfs:label "D required information items"@en .

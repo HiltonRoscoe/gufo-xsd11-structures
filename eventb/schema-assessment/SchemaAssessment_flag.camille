@@ -1,0 +1,70 @@
+machine SchemaAssessment_flag /* Superposition refinement. phase is retained. failed records that the attribute validity is invalid. The gluing invariant is phase = invalid exactly when failed is TRUE. */
+
+refines SchemaAssessment
+
+sees XsdstrAssessment
+
+variables
+  phase /* Retained from SchemaAssessment. */
+  failed /* The assessment ended invalid. Not a second situation class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_failed failed∈BOOL
+  @glue phase=invalid⇔failed=TRUE /* Gluing invariant. Invalid is exactly a failed assessment. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_failed failed ≔ FALSE
+  end
+
+  event accept /* Strictly assessed and locally valid, so validity is valid. Refines assess. */
+  refines assess
+  any attr declaration schema processor
+  where
+  @grd_phase phase=pending
+  @grd_attr attr∈Attribute
+  @grd_declaration declaration∈AttributeDeclaration
+  @grd_schema schema∈Schema
+  @grd_processor processor∈Processor
+  @grd_strict attributeStrict(attr↦schema)=TRUE
+  @grd_local attributeValid(attr↦declaration)=TRUE
+  then
+  @act_phase phase ≔ valid
+  @act_failed failed ≔ FALSE
+  end
+
+  event reject /* Strictly assessed and not locally valid, so validity is invalid. Refines assess. */
+  refines assess
+  any attr declaration schema processor
+  where
+  @grd_phase phase=pending
+  @grd_attr attr∈Attribute
+  @grd_declaration declaration∈AttributeDeclaration
+  @grd_schema schema∈Schema
+  @grd_processor processor∈Processor
+  @grd_strict attributeStrict(attr↦schema)=TRUE
+  @grd_local attributeValid(attr↦declaration)=FALSE
+  then
+  @act_phase phase ≔ invalid
+  @act_failed failed ≔ TRUE
+  end
+
+  event unknown /* Not strictly assessed, so validity is notKnown. Refines assess. */
+  refines assess
+  any attr declaration schema processor
+  where
+  @grd_phase phase=pending
+  @grd_attr attr∈Attribute
+  @grd_declaration declaration∈AttributeDeclaration
+  @grd_schema schema∈Schema
+  @grd_processor processor∈Processor
+  @grd_open attributeStrict(attr↦schema)=FALSE
+  then
+  @act_phase phase ≔ notKnown
+  @act_failed failed ≔ FALSE
+  end
+
+end

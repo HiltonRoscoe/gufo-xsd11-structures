@@ -34,6 +34,12 @@ The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, 
 
 Definitions in the Turtle are original wording. `xsdstr:specQuote` is declared and unused.
 
+## Event-B
+
+Clauses 3.2 and 5.2 are a transition. A schema processor assesses an attribute and ends valid when that attribute was strictly assessed and locally valid, invalid when it was strictly assessed and not locally valid, and notKnown otherwise. The development is `eventb/schema-assessment/`. The clause-by-clause registry is `eventb/schema-assessment-coverage.ttl`. It does not import a reasoned module, and no reasoned module imports the Event-B coverage vocabulary.
+
+The element outcome in clause 3.3 stays recorded. The checker rejects the descendant condition, so the development does not replace that condition with a boolean. Datatype assessment, markup, and the infoset are already upstream and are not restated.
+
 ## Layout
 
 ```
@@ -47,5 +53,7 @@ ontology/examples.ttl           specific declarations, one validation run
 ontology/clauses.ttl            leaf manifest
 ontology/coverage.ttl           one Coverage- entry per leaf
 cq/                             competency-question catalogs
+eventb/schema-assessment/       Camille context, abstract machine, concrete machine
+eventb/schema-assessment-coverage.ttl
 docs/clause-map.md
 ```
